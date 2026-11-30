@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "producer": "industry_news",
+  "status": "failed",
+  "brief_id": "industry-pulse-2026-11-30",
+  "brief_date": "2026-11-30",
+  "workflow_run_id": "46441602087",
+  "run_url": "https://github.com/PaymentsGuy/Industry_news/actions/runs/46441602087",
+  "attempted_at": "2026-11-30T15:01:35.155916Z",
+  "stage": "ledger",
+  "provider": "Industry Pulse",
+  "http_codes": [],
+  "summary": "Industry Pulse ledger stage failed.",
+  "action": "View the failed run, resolve the reported issue, then explicitly retry the failed Pulse."
+}
