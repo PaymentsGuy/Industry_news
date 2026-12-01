@@ -11,13 +11,16 @@ The rolling ledger retains 90 days of narrative context. The durable event
 registry retains covered event identity indefinitely so old stories cannot
 become fresh merely because they aged out of recent context.
 
-Topic extraction is done by an LLM call — we hand it the brief and ask for a
-structured topic list. This is one extra Perplexity call per run.
+Daily Pulse consumes validated native-worker topics without provider credentials.
+Legacy weekly extraction retains its existing Perplexity route.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
+import re
 import logging
 import sys
 from datetime import date, datetime, timedelta
@@ -117,6 +120,58 @@ def extract_topics_from_brief(
     if not isinstance(topics, list):
         log.warning("topic extraction did not return a list")
         return []
+    return topics
+
+
+def validate_daily_topics(topics, brief_text: str) -> list[dict]:
+    """Fail closed on native extraction, including missing material evidence."""
+    try:
+        from intel.brief_contract import validate_daily_pulse
+        from intel.routing_contract import extract_daily_pulse_metadata
+    except ModuleNotFoundError:  # direct script invocation
+        from brief_contract import validate_daily_pulse
+        from routing_contract import extract_daily_pulse_metadata
+    validate_daily_pulse(brief_text)
+    counts, signals = extract_daily_pulse_metadata(brief_text, 'topic-validation')
+    fields = {'topic_key', 'summary', 'entities', 'roadmap_areas', 'source_urls', 'source_dates'}
+    if not isinstance(topics, list) or bool(topics) != bool(counts['material']):
+        raise ValueError('topic coverage does not match material brief')
+    reference_dates = {}
+    references = brief_text.split('## References', 1)[1]
+    for line in references.splitlines():
+        urls = re.findall(r'https?://\S+', line)
+        dates = re.findall(r'\b\d{4}-\d{2}-\d{2}\b', line)
+        for url in urls:
+            reference_dates[url] = set(dates)
+    allowed_urls = {url for signal in signals for url in signal['evidence_links']}
+    seen = set()
+    covered = set()
+    for topic in topics:
+        if not isinstance(topic, dict) or set(topic) != fields:
+            raise ValueError('invalid topic fields')
+        key = topic['topic_key']
+        if not isinstance(key, str) or not re.fullmatch(r'[a-z][a-z0-9_]{0,159}', key) or key in seen:
+            raise ValueError('invalid or duplicate topic identity')
+        seen.add(key)
+        if not isinstance(topic['summary'], str) or not topic['summary'].strip() or len(topic['summary']) > 500:
+            raise ValueError('invalid topic summary')
+        for field in ('entities', 'roadmap_areas', 'source_urls', 'source_dates'):
+            values = topic[field]
+            if not isinstance(values, list) or any(not isinstance(v, str) or not v.strip() for v in values):
+                raise ValueError('invalid topic list')
+            if len(values) != len(set(values)):
+                raise ValueError('duplicate topic values')
+        if set(topic['roadmap_areas']) - {'vault','compass','auth','verify','pay','one_view','forecast','horizontal'}:
+            raise ValueError('invalid topic roadmap')
+        urls = set(topic['source_urls'])
+        if not urls or urls - allowed_urls:
+            raise ValueError('topic source is not material brief evidence')
+        dates = {d for url in urls for d in reference_dates.get(url, set())}
+        if set(topic['source_dates']) != dates:
+            raise ValueError('topic dates do not match source references')
+        covered.update(urls)
+    if covered != allowed_urls:
+        raise ValueError('topic evidence coverage is incomplete')
     return topics
 
 
@@ -344,22 +399,39 @@ def _write_json_atomic(path: Path, value) -> None:
 @click.option("--event-registry", type=click.Path(path_type=Path), default=None,
               help="Durable event registry path; retained indefinitely when supplied.")
 @click.option("--today", default=None, help="ISO date for the merge. Defaults to UTC today.")
+@click.option("--topics-file", type=click.Path(path_type=Path), default=None,
+              help="Brief-hash-bound native daily topics; no provider call.")
 def main(
     brief_file: Path, prior_ledger: Path | None, ledger_out: Path,
-    event_registry: Path | None, today: str | None,
+    event_registry: Path | None, today: str | None, topics_file: Path | None,
 ) -> None:
     """Extract topics from today's brief, merge with prior ledger, prune old."""
-    try:
-        require_perplexity_api_key()
-    except MissingProviderCredential as e:
-        log.error(str(e))
-        sys.exit(2)
+    if os.environ.get('PULSE_MODEL_BACKEND') == 'codex' and topics_file is None:
+        raise click.ClickException('native daily topics file is required; no paid fallback')
+    if topics_file is None:
+        try:
+            require_perplexity_api_key()
+        except MissingProviderCredential as e:
+            log.error(str(e))
+            sys.exit(2)
 
     today_iso = today or date.today().isoformat()
-
     brief_text = brief_file.read_text(encoding="utf-8")
-    log.info("Extracting topics from brief (%d chars)", len(brief_text))
-    new_topics = extract_topics_from_brief(brief_text)
+    if topics_file is not None:
+        try:
+            value = json.loads(topics_file.read_text(encoding='utf-8'))
+            if (not isinstance(value, dict) or set(value) != {'schema_version','brief_sha256','topics'}
+                    or type(value['schema_version']) is not int or value['schema_version'] != 1
+                    or value['brief_sha256'] != hashlib.sha256(brief_text.encode()).hexdigest()):
+                raise ValueError('native topics brief hash/schema mismatch')
+            if not brief_text.startswith(f'# ASA Industry News Pulse — {today_iso}\n'):
+                raise ValueError('native topics report date mismatch')
+            new_topics = validate_daily_topics(value['topics'], brief_text)
+        except (OSError, ValueError) as exc:
+            raise click.ClickException('native daily topics are invalid or unavailable') from exc
+    else:
+        log.info("Extracting topics from brief (%d chars)", len(brief_text))
+        new_topics = extract_topics_from_brief(brief_text)
     log.info("Extracted %d topics from today's brief", len(new_topics))
 
     prior = load_prior_ledger(prior_ledger)

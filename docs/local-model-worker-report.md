@@ -1,5 +1,7 @@
 # Industry Pulse subscription-backed local worker — implementation report
 
+> Historical initial-worker report below. The daily downstream v2 topic-ledger contract and coordinated release requirements are maintained in `docs/local-model-worker.md` ("Daily topic contract and coordinated v2 release"). Initial v1 envelope and activation status statements here are historical, not current release acceptance.
+
 ## Delivery state
 
 **Implemented and locally tested; not deployed, pushed, activated or real-generated.** The parent owns independent review, exact-runtime/OAuth/model acceptance, source release, stable installation and the real Pulse/delivery/COS readbacks.

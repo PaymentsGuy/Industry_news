@@ -49,7 +49,8 @@ def large_result(tmp_path):
              '## Material signals\n\nNo evidence-backed material signals.\n\n## Candidate disposition\n\n'
              'All candidates classified.\n\n## References\n')
     def complete(**kw):
-        if kw['model'] != 'gpt-6-luna': return quiet
+        if kw['model'] != 'gpt-6-luna':
+            return '[]' if kw['messages'][0]['content'].startswith('You are extracting') else quiet
         batch = json.loads(kw['messages'][0]['content'].split('INPUT ITEMS JSON:\n')[-1])
         ids = {r['id'] for r in batch}
         return json.dumps([r for r in rows if r['id'] in ids])

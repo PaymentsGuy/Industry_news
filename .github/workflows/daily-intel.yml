@@ -124,6 +124,8 @@ jobs:
           if [ -n "${PRIOR_LEDGER}" ]; then ARGS="--prior-ledger ${PRIOR_LEDGER}"; fi
           python -m intel.update_ledger \
             --brief-file intel/${DATE}/brief.md \
+            --topics-file intel/${DATE}/topics.json \
+            --today "${DATE}" \
             ${ARGS} \
             --ledger-out intel/${DATE}/ledger.json \
             --event-registry intel/event_registry.json
