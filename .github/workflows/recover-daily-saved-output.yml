@@ -1,0 +1,43 @@
+name: Recover daily saved output
+run-name: Daily saved-output recovery ${{ github.run_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      recovery:
+        description: "Bounded data-only saved result and safe local reproduction provenance JSON"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: daily-intel
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    if: github.repository == 'PaymentsGuy/Industry_news' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PULSE_MODEL_BACKEND: codex
+      GH_TOKEN: ${{ github.token }}
+      SLACK_TEAM_ID: ${{ secrets.SLACK_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install existing dependencies
+        run: pip install -r requirements.txt
+      - name: Authenticate saved evidence and publish repository receipts only
+        env:
+          PULSE_RECOVERY: ${{ inputs.recovery }}
+        run: python -m intel.daily_saved_output_recovery

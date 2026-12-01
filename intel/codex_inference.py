@@ -40,13 +40,29 @@ def infer(model, messages, *, resolver=None, adapter=None):
         client.close()
 
 
+def safe_cause(error):
+    """Allowlisted facts only: never stringify an upstream exception/body."""
+    classes = {'ValueError', 'JSONDecodeError', 'RuntimeError', 'TimeoutError',
+               'TimeoutExpired', 'APIConnectionError', 'APITimeoutError',
+               'AuthenticationError', 'UnauthorizedError', 'PermissionDeniedError',
+               'BadRequestError', 'NotFoundError', 'RateLimitError',
+               'InternalServerError', 'APIStatusError'}
+    facts = getattr(error, 'diagnostic', {})
+    name = facts.get('exception_class', type(error).__name__)
+    status = facts.get('http_status', getattr(error, 'status_code', None))
+    if status is None:
+        status = getattr(getattr(error, 'response', None), 'status_code', None)
+    return {'exception_class': name if name in classes else 'Exception',
+            'http_status': status if type(status) is int and 400 <= status <= 599 else None}
+
+
 def main():
     try:
         request = json.loads(sys.stdin.read(2_000_001))
         result = infer(request['model'], request['messages'])
-    except Exception:
+    except Exception as exc:
         # Never expose provider response, credentials, prompt or subprocess stderr.
-        print('{"error":"codex_inference_failed"}')
+        print(json.dumps({'error':'codex_inference_failed', 'diagnostic':safe_cause(exc)}))
         return 1
     print(json.dumps(result, ensure_ascii=False))
     return 0

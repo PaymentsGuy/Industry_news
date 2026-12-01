@@ -17,6 +17,7 @@ from datetime import date
 from pathlib import Path
 
 from intel import failure_status, pipeline
+from intel.codex_inference import safe_cause
 from intel.brief_contract import validate_daily_pulse
 from intel.update_ledger import EXTRACTION_PROMPT, validate_daily_topics, validate_durable_registry
 
@@ -216,7 +217,14 @@ def hermes_completion(*, model, messages, home=None, deadline=None, **_):
         result = subprocess.run(argv, input=encoded({'model':model, 'messages':messages}),
                                 cwd=work, env=env, capture_output=True, text=True, timeout=remaining, check=False)
     if result.returncode != 0 or len(result.stdout) > 2_000_000:
-        raise RuntimeError('Hermes native Codex inference failed')
+        exc = RuntimeError('Hermes native Codex inference failed')
+        try:
+            value = json.loads(result.stdout) if len(result.stdout) <= 2_000_000 else {}
+            exc.diagnostic = value.get('diagnostic', {})
+            exc.diagnostic = safe_cause(exc)
+        except (ValueError, TypeError, AttributeError):
+            exc.diagnostic = {'exception_class':'RuntimeError', 'http_status':None}
+        raise exc
     value = json.loads(result.stdout)
     if (set(value) != {'text','model','provider'} or value['model'] != model
             or value['provider'] != 'openai-codex' or not isinstance(value['text'], str)):
@@ -239,24 +247,43 @@ def extract_daily_topics(brief, complete):
 
 def execute_request(req, work, complete=hermes_completion):
     work.mkdir(parents=True, exist_ok=True)
+    native = work/'native'; native.mkdir(mode=0o700, exist_ok=True)
+    call_number = 0
+    stage, model = 'classification', MODELS['classify']
     def bounded_complete(**kwargs):
+        nonlocal call_number
         if time.time() >= req['deadline_unix']:
             raise TimeoutError('request deadline expired')
-        return complete(**kwargs, deadline=req['deadline_unix'])
-    triaged = classify(req['raw'], bounded_complete)
-    pipeline.write_jsonl(work/'triaged.jsonl', triaged)
-    (work/'ledger.json').write_text(encoded(req['ledger']))
-    (work/'registry.json').write_text(encoded(req['registry']))
-    def synthesize(**kwargs):
-        kwargs['model'] = MODELS['synthesize']
-        return bounded_complete(**kwargs)
-    pipeline.synthesize_brief(work/'triaged.jsonl', work/'brief.md', work/'ledger.json', work/'registry.json',
-                              completion_func=synthesize, brief_date=date.fromisoformat(req['report_date']))
-    brief = (work/'brief.md').read_text()
-    topics = extract_daily_topics(brief, bounded_complete)
-    return dict(triaged=[{k:v for k,v in row.items() if k != '_source_item'} for row in triaged],
-                brief=brief, topics=topics,
-                dispositions=json.loads((work/'synthesis-dispositions.json').read_text()))
+        call_number += 1
+        stem = native/f'{call_number:04d}'
+        atomic_json(stem.with_name(stem.name + '-request.json'), kwargs)
+        try:
+            text = complete(**kwargs, deadline=req['deadline_unix'])
+        except Exception as exc:
+            atomic_json(stem.with_name(stem.name + '-failure.json'), safe_cause(exc))
+            raise
+        atomic_json(stem.with_name(stem.name + '-response.json'), {'text':text})
+        return text
+    try:
+        triaged = classify(req['raw'], bounded_complete)
+        pipeline.write_jsonl(work/'triaged.jsonl', triaged)
+        (work/'ledger.json').write_text(encoded(req['ledger']))
+        (work/'registry.json').write_text(encoded(req['registry']))
+        stage, model = 'synthesis', MODELS['synthesize']
+        def synthesize(**kwargs):
+            kwargs['model'] = MODELS['synthesize']
+            return bounded_complete(**kwargs)
+        pipeline.synthesize_brief(work/'triaged.jsonl', work/'brief.md', work/'ledger.json', work/'registry.json',
+                                  completion_func=synthesize, brief_date=date.fromisoformat(req['report_date']))
+        brief = (work/'brief.md').read_text()
+        stage = 'extraction'
+        topics = extract_daily_topics(brief, bounded_complete)
+        return dict(triaged=[{k:v for k,v in row.items() if k != '_source_item'} for row in triaged],
+                    brief=brief, topics=topics,
+                    dispositions=json.loads((work/'synthesis-dispositions.json').read_text()))
+    except Exception as exc:
+        exc.stage, exc.model = stage, model
+        raise
 
 
 def envelope(req):
@@ -332,15 +359,25 @@ def process(req, observed, state, execute=execute_request):
         directory_fd = os.open(directory, os.O_RDONLY)
         try: os.fsync(directory_fd)
         finally: os.close(directory_fd)
+    diagnostic = None
+    stage = 'execution'
     try:
         with tempfile.TemporaryDirectory(prefix='pulse-run-', dir=state) as work:
             output = execute(req, Path(work))
             result = {**envelope(req), 'status':'succeeded', 'reason':None, 'failure':None, 'output':output}
+            stage = 'validation'
             validate_result(req, result)
+            stage = 'dispatch_encoding'
             encode_dispatch(result)  # full coverage must also fit the bounded wire transport
-    except Exception:
+    except Exception as exc:
+        actual_stage = getattr(exc, 'stage', stage)
+        model = getattr(exc, 'model', None)
+        diagnostic = {**safe_cause(exc),
+                      'stage':actual_stage if actual_stage in {'classification','synthesis','extraction','validation','dispatch_encoding','execution'} else 'execution',
+                      'model':model if model in MODELS.values() else None}
         result = failed_result(req, 'execution_failed')
-    atomic_json(claim, {'request_hash':req['request_hash'], 'status':'complete', 'result':result})
+    atomic_json(claim, {'request_hash':req['request_hash'], 'status':'complete', 'result':result,
+                        'diagnostic':diagnostic})
     return result
 
 
