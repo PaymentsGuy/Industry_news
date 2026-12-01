@@ -1,1 +1,60 @@
-{"brief_date":"2026-12-01","brief_id":"industry-pulse-2026-12-01","cadence":"weekday_daily","canonical_body":"# ASA Industry News Pulse — 2026-12-01\n\n**Reporting interval:** 2026-11-30T06:30:00-08:00 to 2026-12-01T06:30:00-08:00\n**Candidates classified:** 34\n**Material signals:** 1\n**Classification counts:** material=1; monitor=10; noise=18; duplicate=0; needs_validation=5\n\n## Top summary\n\nAWS launched a financial-services catalogue for its Quick AI workspace, adding pre-built agents, plugins, skills, and data-provider connectors. This is relevant infrastructure for ASA’s agentic-AI platform direction, not a decision trigger on its own. [REF 1]\n\n## Material signals\n\n### AWS adds financial-services AI catalogue\n\nAWS launched a financial-services industry catalogue for Quick AI, providing pre-built plugins, agents, skills, and connectors to domain-specific data providers. [REF 1]\n\n**ASA relevance:** The catalogue signals growing infrastructure for financial-services agents, relevant across ASA’s platform direction. The supplied evidence establishes the launch and component types—not adoption, performance, or a need to change ASA’s roadmap. [REF 1]\n\n## Candidate disposition\n\nRetained one new, distinct material event. No duplicate exclusions were identified against the supplied recent ledger or durable event registry. The remaining classifications stay unchanged: 10 monitor, 18 noise, and 5 needs-validation candidates. Those five remain unresolved; their details were not supplied for this brief. No decision or downstream action is proposed.\n\n## References\n\n1. Finextra, \"AWS launches specialised AI for financial services,\" 2026-12-01. https://www.finextra.com/newsarticle/48836/aws-launches-specialised-ai-for-financial-services?utm_medium=rssfinextra&utm_source=finextrafeed — *A domain-specific AI catalogue signals growing infrastructure for financial-services agents, relevant to ASA’s platform direction without forcing a decision on its own..*\n","classification_counts":{"duplicate":0,"material":1,"monitor":10,"needs_validation":5,"noise":18},"content_sha256":"8a44b631b4c2096ecc7bef2b39ff8a6ec4d2e7df85572d748273e9c44c8534d2","destinations":{"repository":{"commit_sha":null,"status":"pending"},"slack":{"attempt_count":0,"channel_id":"C0B1TPFSZKJ","client_msg_id":"79de48ed-06e6-5750-8e49-cb7bf3f0c320","status":"pending","workspace_id":"T01TY2FGRT9"},"vault":{"status":"pending"}},"interval":{"end":"2026-12-01T06:30:00-08:00","start":"2026-11-30T06:30:00-08:00"},"material_signal_count":1,"producer":"industry_news","signals":[{"classification":"material","evidence_links":["https://www.finextra.com/newsarticle/48836/aws-launches-specialised-ai-for-financial-services?utm_medium=rssfinextra&utm_source=finextrafeed"],"signal_id":"signal-28599273464a49d5a87d8efc","title":"AWS adds financial-services AI catalogue"}],"source_repository_path":"intel/2026-12-01/brief.md","status":"pending","transaction_id":"brief-delivery-0624158482a0a8ab7ac7accdbec8b772d4e168957137cfa3e4ba29ef9add21d9","version":2,"workflow_run_id":"46738690670"}
+{
+  "brief_date": "2026-12-01",
+  "brief_id": "industry-pulse-2026-12-01",
+  "cadence": "weekday_daily",
+  "canonical_body": "# ASA Industry News Pulse \u2014 2026-12-01\n\n**Reporting interval:** 2026-11-30T06:30:00-08:00 to 2026-12-01T06:30:00-08:00\n**Candidates classified:** 34\n**Material signals:** 1\n**Classification counts:** material=1; monitor=10; noise=18; duplicate=0; needs_validation=5\n\n## Top summary\n\nAWS launched a financial-services catalogue for its Quick AI workspace, adding pre-built agents, plugins, skills, and data-provider connectors. This is relevant infrastructure for ASA\u2019s agentic-AI platform direction, not a decision trigger on its own. [REF 1]\n\n## Material signals\n\n### AWS adds financial-services AI catalogue\n\nAWS launched a financial-services industry catalogue for Quick AI, providing pre-built plugins, agents, skills, and connectors to domain-specific data providers. [REF 1]\n\n**ASA relevance:** The catalogue signals growing infrastructure for financial-services agents, relevant across ASA\u2019s platform direction. The supplied evidence establishes the launch and component types\u2014not adoption, performance, or a need to change ASA\u2019s roadmap. [REF 1]\n\n## Candidate disposition\n\nRetained one new, distinct material event. No duplicate exclusions were identified against the supplied recent ledger or durable event registry. The remaining classifications stay unchanged: 10 monitor, 18 noise, and 5 needs-validation candidates. Those five remain unresolved; their details were not supplied for this brief. No decision or downstream action is proposed.\n\n## References\n\n1. Finextra, \"AWS launches specialised AI for financial services,\" 2026-12-01. https://www.finextra.com/newsarticle/48836/aws-launches-specialised-ai-for-financial-services?utm_medium=rssfinextra&utm_source=finextrafeed \u2014 *A domain-specific AI catalogue signals growing infrastructure for financial-services agents, relevant to ASA\u2019s platform direction without forcing a decision on its own..*\n",
+  "classification_counts": {
+    "duplicate": 0,
+    "material": 1,
+    "monitor": 10,
+    "needs_validation": 5,
+    "noise": 18
+  },
+  "content_sha256": "8a44b631b4c2096ecc7bef2b39ff8a6ec4d2e7df85572d748273e9c44c8534d2",
+  "destinations": {
+    "repository": {
+      "commit_sha": "4be3527f0cfc5f685cc62bfbd923d462b0b69400",
+      "status": "verified"
+    },
+    "slack": {
+      "attempt_count": 0,
+      "channel_id": "C0B1TPFSZKJ",
+      "client_msg_id": "79de48ed-06e6-5750-8e49-cb7bf3f0c320",
+      "status": "pending",
+      "workspace_id": "T01TY2FGRT9"
+    },
+    "vault": {
+      "status": "pending"
+    }
+  },
+  "interval": {
+    "end": "2026-12-01T06:30:00-08:00",
+    "start": "2026-11-30T06:30:00-08:00"
+  },
+  "material_signal_count": 1,
+  "producer": "industry_news",
+  "producer_receipt": {
+    "brief_path": "intel/2026-12-01/brief.md",
+    "content_sha256": "8a44b631b4c2096ecc7bef2b39ff8a6ec4d2e7df85572d748273e9c44c8534d2",
+    "package_path": "intel/2026-12-01/delivery.json",
+    "receipt_id": "producer-receipt-9ce23f5c2cfe4b87a6d1fb350011dbffbd3fe8080c170ce33f7867dd7f5765a9",
+    "repository_commit": "4be3527f0cfc5f685cc62bfbd923d462b0b69400",
+    "transaction_id": "brief-delivery-0624158482a0a8ab7ac7accdbec8b772d4e168957137cfa3e4ba29ef9add21d9",
+    "workflow_run_id": "46738690670"
+  },
+  "signals": [
+    {
+      "classification": "material",
+      "evidence_links": [
+        "https://www.finextra.com/newsarticle/48836/aws-launches-specialised-ai-for-financial-services?utm_medium=rssfinextra&utm_source=finextrafeed"
+      ],
+      "signal_id": "signal-28599273464a49d5a87d8efc",
+      "title": "AWS adds financial-services AI catalogue"
+    }
+  ],
+  "source_repository_path": "intel/2026-12-01/brief.md",
+  "status": "partial_delivery",
+  "transaction_id": "brief-delivery-0624158482a0a8ab7ac7accdbec8b772d4e168957137cfa3e4ba29ef9add21d9",
+  "version": 2,
+  "workflow_run_id": "46738690670"
+}
