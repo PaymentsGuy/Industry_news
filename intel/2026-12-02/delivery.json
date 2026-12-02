@@ -17,10 +17,13 @@
       "status": "verified"
     },
     "slack": {
-      "attempt_count": 0,
+      "attempt_count": 1,
       "channel_id": "C0B1TPFSZKJ",
       "client_msg_id": "509b68af-d4a3-537e-bfe2-cbe0530998d7",
-      "status": "pending",
+      "message_ts": "1796223268.650889",
+      "permalink": "https://asafinancial.slack.com/archives/C0B1TPFSZKJ/p1796223268650889",
+      "readback_sha256": "a6150dbd8c48e7d2de8ff1b2b6cb355c4f7cbe7b9f9ff12566c5b21ba9681276",
+      "status": "verified",
       "workspace_id": "T01TY2FGRT9"
     },
     "vault": {
