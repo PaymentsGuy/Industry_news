@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "producer": "industry_news",
+  "status": "failed",
+  "brief_id": "industry-pulse-2026-12-02",
+  "brief_date": "2026-12-02",
+  "workflow_run_id": "46903339743",
+  "run_url": "https://github.com/PaymentsGuy/Industry_news/actions/runs/46903339743",
+  "attempted_at": "2026-12-02T14:50:22.273709Z",
+  "stage": "workflow",
+  "provider": "Industry Pulse",
+  "http_codes": [],
+  "summary": "Industry Pulse workflow stage failed.",
+  "action": "View the failed run, resolve the reported issue, then explicitly retry the failed Pulse."
+}
