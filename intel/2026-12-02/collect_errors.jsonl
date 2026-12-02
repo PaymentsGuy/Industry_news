@@ -1,0 +1,9 @@
+{"source": "Q2 Holdings (blog)", "url": "https://news.google.com/rss/search?q=%22Q2+Holdings%22+OR+%22Q2+Helix%22+digital+banking&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Fiserv (blog)", "url": "https://news.google.com/rss/search?q=Fiserv+core+banking&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Apiture (blog)", "url": "https://news.google.com/rss/search?q=%22Apiture%22+digital+banking&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Alloy (blog)", "url": "https://news.google.com/rss/search?q=%22Alloy%22+identity+OR+onboarding+fintech&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "MCP for finance (blog)", "url": "https://news.google.com/rss/search?q=%22MCP+server%22+bank+OR+financial+OR+fintech&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Fraud trends (deepfakes, social engineering) (blog)", "url": "https://news.google.com/rss/search?q=deepfake+OR+%22synthetic+identity%22+banking+fraud&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Bank Automation News", "url": "https://bankautomationnews.com/feed/", "error": "parse failure: <unknown>:15:4: mismatched tag"}
+{"source": "Fintech Business Weekly (Mikula)", "url": "https://fintechbusinessweekly.substack.com/feed", "error": "parse failure: <unknown>:2:1326: not well-formed (invalid token)"}
+{"source": "Fintech Takes (Alex Johnson)", "url": "https://fintechtakes.substack.com/feed", "error": "parse failure: <unknown>:2:1326: not well-formed (invalid token)"}

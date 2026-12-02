@@ -1,0 +1,59 @@
+{
+  "brief_date": "2026-12-02",
+  "brief_id": "industry-pulse-2026-12-02",
+  "cadence": "weekday_daily",
+  "canonical_body": "# ASA Industry News Pulse \u2014 2026-12-02\n\n**Reporting interval:** 2026-12-01T06:30:00-08:00 to 2026-12-02T06:30:00-08:00\n**Candidates classified:** 37\n**Material signals:** 2\n**Classification counts:** material=2; monitor=13; noise=19; duplicate=0; needs_validation=3\n\n## Top summary\n\nTwo partnerships relevant to ASA Pay: Mastercard is working with Krungthai on bank-account payments for agentic commerce; equipifi has joined Jack Henry\u2019s Strategic Partner Program. The first bears on payment and platform positioning; the second on BNPL distribution through a tracked banking channel. Neither supplied source establishes rollout scale or commercial impact. [REF 1] [REF 2]\n\n## Material signals\n\n### Mastercard and Krungthai target agentic bank-account payments\n\nMastercard is working with Thai lender Krungthai to bring bank-account payments into agentic commerce. This links account-based payments with agent-driven commerce, making it relevant to ASA Pay and broader platform positioning. The supplied report does not establish launch timing, technical scope, or Finicity involvement. [REF 1]\n\n### equipifi joins Jack Henry\u2019s partner program\n\nequipifi has joined Jack Henry\u2019s Strategic Partner Program, adding a BNPL provider to a tracked banking channel. For ASA Pay, the relevance is potential distribution and integration overlap; the supplied headline does not establish deployed integrations, financial-institution adoption, or commercial terms. [REF 2]\n\n## Candidate disposition\n\nBoth material candidates are retained as distinct new events. Neither repeats an underlying event in the supplied recent ledger or durable registry, so no duplicate exclusions apply.\n\nFinal disposition: 2 material, 13 monitor, 19 noise, 0 duplicate, and 3 needs validation. The three needs-validation candidates remain unresolved and separate from the material set; their identities and validation blockers were not supplied. No downstream actions are created.\n\n## References\n\n1. Finextra, \"Mastercard and Krungthai team on agentic commerce bank account payments,\" 2026-12-02. https://www.finextra.com/newsarticle/48841/mastercard-and-krungthai-team-on-agentic-commerce-bank-account-payments?utm_medium=rssfinextra&utm_source=finextrafeed \u2014 *Mastercard's move links account-based payments with agentic commerce, a development relevant to ASA Pay and platform positioning..*\n2. Jack Henry (blog), \"equipifi\u00ae Joins Jack Henry\u00ae Strategic Partner Program - StreetInsider,\" 2026-12-01. https://news.google.com/rss/articles/CBMiugFBVV95cUxNQ2tJSF83RDktNTNLMFVnYlUxYTVSdHg3SDRqQzNuX242QXRUR2R2Zk5CVEo5M2RUb2JyeG00aGRpSy0zeWRwYlBPNUZwNHMxLW0xbTJUWk9QamRvQzhJX3d6Zzlpek1zazhNT0F1Mk4xaktkUmF3VlRJblh3VmFKMmRUTUREMFhCTFlyWUxpRU11eXVibU4wNk5saUVQQmJKTjVURnF5YUFPLXBEenVXYVZOekJBUjdQeFE?oc=5 \u2014 *The partnership adds a BNPL provider to a tracked banking channel, a development worth monitoring for ASA Pay distribution and integrations..*\n",
+  "classification_counts": {
+    "duplicate": 0,
+    "material": 2,
+    "monitor": 13,
+    "needs_validation": 3,
+    "noise": 19
+  },
+  "content_sha256": "a6150dbd8c48e7d2de8ff1b2b6cb355c4f7cbe7b9f9ff12566c5b21ba9681276",
+  "destinations": {
+    "repository": {
+      "commit_sha": null,
+      "status": "pending"
+    },
+    "slack": {
+      "attempt_count": 0,
+      "channel_id": "C0B1TPFSZKJ",
+      "client_msg_id": "509b68af-d4a3-537e-bfe2-cbe0530998d7",
+      "status": "pending",
+      "workspace_id": "T01TY2FGRT9"
+    },
+    "vault": {
+      "status": "pending"
+    }
+  },
+  "interval": {
+    "end": "2026-12-02T06:30:00-08:00",
+    "start": "2026-12-01T06:30:00-08:00"
+  },
+  "material_signal_count": 2,
+  "producer": "industry_news",
+  "signals": [
+    {
+      "classification": "material",
+      "evidence_links": [
+        "https://www.finextra.com/newsarticle/48841/mastercard-and-krungthai-team-on-agentic-commerce-bank-account-payments?utm_medium=rssfinextra&utm_source=finextrafeed"
+      ],
+      "signal_id": "signal-54062b5cd92a97b0db698c9e",
+      "title": "Mastercard and Krungthai target agentic bank-account payments"
+    },
+    {
+      "classification": "material",
+      "evidence_links": [
+        "https://news.google.com/rss/articles/CBMiugFBVV95cUxNQ2tJSF83RDktNTNLMFVnYlUxYTVSdHg3SDRqQzNuX242QXRUR2R2Zk5CVEo5M2RUb2JyeG00aGRpSy0zeWRwYlBPNUZwNHMxLW0xbTJUWk9QamRvQzhJX3d6Zzlpek1zazhNT0F1Mk4xaktkUmF3VlRJblh3VmFKMmRUTUREMFhCTFlyWUxpRU11eXVibU4wNk5saUVQQmJKTjVURnF5YUFPLXBEenVXYVZOekJBUjdQeFE?oc=5"
+      ],
+      "signal_id": "signal-de17fb42a13ad1828ffc38b1",
+      "title": "equipifi joins Jack Henry\u2019s partner program"
+    }
+  ],
+  "source_repository_path": "intel/2026-12-02/brief.md",
+  "status": "pending",
+  "transaction_id": "brief-delivery-c63d995ea3513320d63776e9419c5303de3ca77a90ac81dd6a3282f9a2b54dbb",
+  "version": 2,
+  "workflow_run_id": "46903339743"
+}
