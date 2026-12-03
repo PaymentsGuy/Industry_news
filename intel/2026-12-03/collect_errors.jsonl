@@ -1,0 +1,5 @@
+{"source": "Fiserv (blog)", "url": "https://news.google.com/rss/search?q=Fiserv+core+banking&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "FDX (Financial Data Exchange) (blog)", "url": "https://news.google.com/rss/search?q=%22Financial+Data+Exchange%22+OR+%22FDX%22+open+banking&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Fraud trends (deepfakes, social engineering) (blog)", "url": "https://news.google.com/rss/search?q=deepfake+OR+%22synthetic+identity%22+banking+fraud&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Bank Automation News", "url": "https://bankautomationnews.com/feed/", "error": "parse failure: <unknown>:15:4: mismatched tag"}
+{"source": "Finextra", "url": "https://www.finextra.com/rss/headlines.aspx", "error": "parse failure: <unknown>:2:1326: not well-formed (invalid token)"}

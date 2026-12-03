@@ -1,0 +1,67 @@
+{
+  "brief_date": "2026-12-03",
+  "brief_id": "industry-pulse-2026-12-03",
+  "cadence": "weekday_daily",
+  "canonical_body": "# ASA Industry News Pulse \u2014 2026-12-03\n\n**Reporting interval:** 2026-12-02T06:30:00-08:00 to 2026-12-03T06:30:00-08:00\n**Candidates classified:** 31\n**Material signals:** 3\n**Classification counts:** material=3; monitor=8; noise=17; duplicate=3; needs_validation=0\n\n## Top summary\n\nThree distinct developments: the OCC reportedly opened a route for bank investment in fintech venture funds; Pocketnest gained embedded distribution through Nymbus; and the FDIC terminated Cross River\u2019s consent order. The Pocketnest deal is the clearest Compass distribution signal; the regulatory developments affect the broader bank-fintech partnership environment, with no direct ASA impact established by the supplied evidence. [REF 1] [REF 3] [REF 4]\n\n## Material signals\n\n### OCC reportedly opens fintech-fund investment route\n\nCU Today reports that the OCC opened the way for banks to invest in fintech venture capital funds. The supplied evidence is headline-only secondary coverage\u2014not an OCC policy document\u2014and does not establish eligibility, conditions, or effective timing. For ASA, this is a potential change in institutional partners\u2019 fintech-investment options, not evidence of new funding commitments. [REF 1]\n\n### Pocketnest adds Nymbus distribution for financial wellness\n\nPocketnest partnered with Nymbus to make its financial-wellness tools available within credit unions\u2019 digital-banking experiences. Finovate reports that, following integration at AlumniFi, Pocketnest\u2019s average daily registrations increased more than eightfold; the supplied excerpt does not provide the baseline or measurement period. [REF 3]\n\nFor ASA Compass, the relevant competitive signal is embedded distribution inside digital banking. The registration result is an adoption indicator from one implementation, not evidence of sustained engagement or financial outcomes across Nymbus clients. [REF 3]\n\n### FDIC terminates Cross River consent order\n\nThe FDIC terminated Cross River Bank\u2019s consent order. Banking Dive reports that the 2023 enforcement action required agency approval before the bank could enter new partnerships or offer new credit products. Termination changes that specific regulatory constraint on a frequent fintech banking partner; it does not establish a broader reduction in partner risk or any new ASA partnership opportunity. [REF 4]\n\n## Candidate disposition\n\nThe four supplied material articles resolve to three distinct material events. Reference 2 duplicates the Cross River termination covered by retained reference 4, whose excerpt provides the prior order\u2019s specific restrictions. No supplied historical topic covers these three underlying events.\n\nFinal counts: 3 material, 8 monitor, 17 noise, 3 duplicate, and 0 needs-validation, totaling 31 candidates. The duplicate count includes the two originally classified duplicates plus this additional Cross River exclusion. No needs-validation or blocked state is identified in the supplied inputs. No downstream action is created.\n\n## References\n\n1. OCC (newsroom), \"OCC Opens Door For Banks To Invest In Fintech Venture Capital Funds - CU Today,\" 2026-12-03. https://news.google.com/rss/articles/CBMipwFBVV95cUxNUDVtWnBUbDZ1bV96MEhZZEx1TWRBVU0xNGNRekZwc1RkeG4waXhPRGhhNVhjQm9sbVpRbXRHakJRaHVDcE1oWGlkcHRZTGpLWmxPR1hkZWppSUFoaVJhLThPUV9kcFZ0RGd0QjhXUk1rSk1zYkQ4OGFydVpEVVBXeGpUMERXVUk0S3JCdlhqLTZ3Sy1RYkM5RGFpNl9XS25VSGNacWRNcw?oc=5 \u2014 *A change in banks\u2019 ability to invest in fintech funds may affect the financial ecosystem around ASA\u2019s institutional partners..*\n3. Finovate, \"Pocketnest Teams Up with Nymbus to Embed Financial Wellness into Digital Banking,\" 2026-12-02. https://finovate.com/pocketnest-teams-up-with-nymbus-to-embed-financial-wellness-into-digital-banking/ \u2014 *Pocketnest\u2019s channel deal with Nymbus expands embedded access to financial-wellness tools, relevant to Compass\u2019s recommendations and distribution strategy..*\n4. Banking Dive, \"FDIC terminates Cross River consent order,\" 2026-12-02. https://www.bankingdive.com/news/cross-river-fdic-terminates-2023-order-fintech-partners/876181/ \u2014 *The order's termination changes regulatory constraints on a fintech banking partner, a development worth monitoring for platform partnerships..*\n",
+  "classification_counts": {
+    "duplicate": 3,
+    "material": 3,
+    "monitor": 8,
+    "needs_validation": 0,
+    "noise": 17
+  },
+  "content_sha256": "56a21129808077f7a4902c3346db6e502a67da2945389718e453b0611cf67ac9",
+  "destinations": {
+    "repository": {
+      "commit_sha": null,
+      "status": "pending"
+    },
+    "slack": {
+      "attempt_count": 0,
+      "channel_id": "C0B1TPFSZKJ",
+      "client_msg_id": "d77463d7-f9b8-5800-9f74-8c0aa5db1902",
+      "status": "pending",
+      "workspace_id": "T01TY2FGRT9"
+    },
+    "vault": {
+      "status": "pending"
+    }
+  },
+  "interval": {
+    "end": "2026-12-03T06:30:00-08:00",
+    "start": "2026-12-02T06:30:00-08:00"
+  },
+  "material_signal_count": 3,
+  "producer": "industry_news",
+  "signals": [
+    {
+      "classification": "material",
+      "evidence_links": [
+        "https://news.google.com/rss/articles/CBMipwFBVV95cUxNUDVtWnBUbDZ1bV96MEhZZEx1TWRBVU0xNGNRekZwc1RkeG4waXhPRGhhNVhjQm9sbVpRbXRHakJRaHVDcE1oWGlkcHRZTGpLWmxPR1hkZWppSUFoaVJhLThPUV9kcFZ0RGd0QjhXUk1rSk1zYkQ4OGFydVpEVVBXeGpUMERXVUk0S3JCdlhqLTZ3Sy1RYkM5RGFpNl9XS25VSGNacWRNcw?oc=5"
+      ],
+      "signal_id": "signal-d1f7f808e0d1245c51ae5a6b",
+      "title": "OCC reportedly opens fintech-fund investment route"
+    },
+    {
+      "classification": "material",
+      "evidence_links": [
+        "https://finovate.com/pocketnest-teams-up-with-nymbus-to-embed-financial-wellness-into-digital-banking/"
+      ],
+      "signal_id": "signal-f669b10360e302f2c2763b51",
+      "title": "Pocketnest adds Nymbus distribution for financial wellness"
+    },
+    {
+      "classification": "material",
+      "evidence_links": [
+        "https://www.bankingdive.com/news/cross-river-fdic-terminates-2023-order-fintech-partners/876181/"
+      ],
+      "signal_id": "signal-c3092b3f2b155b43345e674c",
+      "title": "FDIC terminates Cross River consent order"
+    }
+  ],
+  "source_repository_path": "intel/2026-12-03/brief.md",
+  "status": "pending",
+  "transaction_id": "brief-delivery-739ab7e948a020ecedba015145b91a8a8959ae5aa062d1b17036e6ce29fba7bf",
+  "version": 2,
+  "workflow_run_id": "47127397814"
+}

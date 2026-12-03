@@ -2,6 +2,74 @@
   "schema_version": 1,
   "topics": [
     {
+      "topic_key": "pocketnest_nymbus_embedded_wellness",
+      "first_covered": "2026-12-03",
+      "last_covered": "2026-12-03",
+      "entities": [
+        "AlumniFi",
+        "Nymbus",
+        "Pocketnest"
+      ],
+      "roadmap_areas": [
+        "compass"
+      ],
+      "events": [
+        {
+          "covered_on": "2026-12-03",
+          "summary": "Pocketnest partnered with Nymbus for embedded financial wellness; AlumniFi integration reportedly increased average daily registrations over eightfold, without baseline or measurement-period details.",
+          "source_urls": [
+            "https://finovate.com/pocketnest-teams-up-with-nymbus-to-embed-financial-wellness-into-digital-banking/"
+          ],
+          "source_dates": [
+            "2026-12-02"
+          ]
+        }
+      ]
+    },
+    {
+      "topic_key": "occ_fintech_fund_investment",
+      "first_covered": "2026-12-03",
+      "last_covered": "2026-12-03",
+      "entities": [
+        "Office of the Comptroller of the Currency"
+      ],
+      "roadmap_areas": [],
+      "events": [
+        {
+          "covered_on": "2026-12-03",
+          "summary": "Headline-only secondary coverage reports the OCC opened bank investment in fintech venture funds; eligibility, conditions, and effective timing remain unestablished.",
+          "source_urls": [
+            "https://news.google.com/rss/articles/CBMipwFBVV95cUxNUDVtWnBUbDZ1bV96MEhZZEx1TWRBVU0xNGNRekZwc1RkeG4waXhPRGhhNVhjQm9sbVpRbXRHakJRaHVDcE1oWGlkcHRZTGpLWmxPR1hkZWppSUFoaVJhLThPUV9kcFZ0RGd0QjhXUk1rSk1zYkQ4OGFydVpEVVBXeGpUMERXVUk0S3JCdlhqLTZ3Sy1RYkM5RGFpNl9XS25VSGNacWRNcw?oc=5"
+          ],
+          "source_dates": [
+            "2026-12-03"
+          ]
+        }
+      ]
+    },
+    {
+      "topic_key": "cross_river_fdic_consent_order_termination",
+      "first_covered": "2026-12-03",
+      "last_covered": "2026-12-03",
+      "entities": [
+        "Cross River Bank",
+        "Federal Deposit Insurance Corporation"
+      ],
+      "roadmap_areas": [],
+      "events": [
+        {
+          "covered_on": "2026-12-03",
+          "summary": "The FDIC terminated Cross River Bank’s 2023 consent order, removing its requirement for agency approval before new partnerships or credit products.",
+          "source_urls": [
+            "https://www.bankingdive.com/news/cross-river-fdic-terminates-2023-order-fintech-partners/876181/"
+          ],
+          "source_dates": [
+            "2026-12-02"
+          ]
+        }
+      ]
+    },
+    {
       "topic_key": "mastercard_krungthai_agentic_payments",
       "first_covered": "2026-12-02",
       "last_covered": "2026-12-02",
