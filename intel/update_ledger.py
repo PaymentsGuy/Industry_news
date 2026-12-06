@@ -83,7 +83,9 @@ Return ONLY a JSON array. No prose, no markdown fences. Example:
     "topic_key": "banno_bud_enrichment",
     "summary": "Jack Henry shipped Bud Financial transaction enrichment as a native Banno feature.",
     "entities": ["Jack Henry", "Bud Financial"],
-    "roadmap_areas": ["one_view", "forecast"]
+    "roadmap_areas": ["one_view", "forecast"],
+    "source_urls": ["https://example.org/banno-bud"],
+    "source_dates": ["2026-11-23"]
   }
 ]
 

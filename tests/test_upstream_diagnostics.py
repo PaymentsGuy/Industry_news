@@ -41,7 +41,9 @@ def test_process_retains_actual_safe_failure_without_changing_result_contract(tm
         raise exc
     result = m.process(req, run(), tmp_path, execute)
     claim = json.loads((tmp_path/'claims/123.json').read_text())
-    assert claim['diagnostic'] == {'stage':stage,'model':model,'exception_class':'RateLimitError','http_status':429}
+    assert claim['diagnostic'] == {'stage':stage,'model':model,'exception_class':'RateLimitError','http_status':429,
+                                   'error_code':'provider_rate_limited'}
+    assert 'error_code' not in result['failure']
     assert 'SECRET' not in json.dumps(claim)
     assert set(result) == m.RESULT_KEYS
     m.validate_result(req, result)

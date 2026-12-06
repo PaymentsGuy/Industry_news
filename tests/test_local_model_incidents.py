@@ -219,7 +219,9 @@ def test_new_claim_directory_is_durable_before_inference(tmp_path, monkeypatch):
     monkeypatch.setattr(m.os, 'fsync', fsync)
     m.process(req, run(), state, execute)
     before = events[:events.index('inference')]
-    assert before == ['file','claims','state','parent']
+    assert before[:4] == ['file','claims','state','parent']
+    # Durable run-bound request and directory links are now also saved before inference.
+    assert before[4:] == ['file','state']
 
 
 def test_consumer_still_rejects_inconsistent_classification(tmp_path):

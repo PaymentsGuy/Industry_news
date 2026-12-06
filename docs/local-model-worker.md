@@ -61,7 +61,7 @@ launchctl print "gui/$(id -u)/com.asa.industry-news.model-worker"
 
 1. Existing workflow commits its generation reservation, collects data, creates a request containing repository, run/attempt, source commit, canonical report date, 30-minute absolute deadline and SHA-256 of the complete request data.
 2. `actions/upload-artifact@v4` publishes `pulse-request-RUN-ATTEMPT/request.json`. Original workflow waits at most 30 minutes.
-3. Worker validates identity/hash/deadline, creates/fsyncs an exclusive durable run claim **before inference**, then classifies in fixed batches of at most 24 articles, performs native synthesis, and extracts topics from the accepted brief using the same approved synthesis model. Topic extraction is one call under that original claim and remaining absolute deadline, with no malformed-output or transport retry. Every candidate is retained exactly once; producer labels are derived using native duplicate → uncertainty → score precedence, while consumer validation remains strict. A completed, nonempty, otherwise valid partial batch gets at most one correction for **only missing IDs**; already completed IDs are never repeated. Empty/malformed responses fail immediately. Native contract-only synthesis regeneration remains bounded by the existing maximum of three candidates; transport timeouts/errors never auto-repeat ambiguous inference or proceed to later batches.
+3. Worker validates identity/hash/deadline, creates/fsyncs an exclusive durable run claim **before inference**, then classifies in fixed batches of at most 24 articles, performs native synthesis, and extracts topics from the accepted brief using the same approved synthesis model. Topic extraction permits at most two completed attempts (initial plus one contract-only correction) under that original claim and remaining absolute deadline. Malformed JSON and native topic-contract failures may trigger the correction; transport failures and ambiguous outcomes never do. Every candidate is retained exactly once; producer labels are derived using native duplicate → uncertainty → score precedence, while consumer validation remains strict. Completed, nonempty, otherwise valid partial classification batches get at most one correction for **only missing IDs**; already completed IDs are never repeated. Empty/malformed classification responses fail immediately. Native contract-only synthesis regeneration remains bounded by the existing maximum of three candidates; transport timeouts/errors never auto-repeat ambiguous inference or proceed to later batches.
 4. Worker validates coverage, schema, dispositions, references, report date/interval, all classification counts and source-bound topic coverage. A failure sends only safe producer-owned failure facts, never model/provider response text or rejected candidate diagnostics.
 5. A locally reserved POST dispatches only `pulse-model-result.yml` on main. The reservation file and its containing directory are fsynced **before** the POST. Complete logical output is capped at 2 MB and transported losslessly as LZMA/base64 with an aggregate POST body below 60,000 UTF-8 bytes. Decoding caps output and memory and rejects corruption, truncation, trailing data or outer/inner identity mismatch. Oversized outputs fail safely rather than truncate signals or switch providers. Requests are capped at 2 MB; there is no candidate/material-signal count cap. Each model subprocess is at most 300 seconds and respects the remaining request deadline. Native HTTP timeout is 270 seconds.
 6. The result workflow validates the envelope against the original exact request before uploading `pulse-result-RUN-ATTEMPT-HASH/result.json`. It has read-only repository/Actions permissions, no secrets and never interpolates input JSON into a shell command.
@@ -73,7 +73,7 @@ launchctl print "gui/$(id -u)/com.asa.industry-news.model-worker"
 - Claims are keyed by run ID, including across GitHub reruns. Changed hash/attempt under that ID is blocked. Completed results are cached, not regenerated. A hard interruption leaves `status=unknown`; the next poll emits safe failure rather than inferring again.
 - Result submission is reserved before the POST. Lost POST acknowledgement leaves submission unknown and does not dispatch again automatically. The original workflow times out if no result is found. A successful dispatch HTTP response alone is not delivery proof: parent acceptance must verify the result-workflow artifact and original workflow readback.
 - Do not delete claim/submission files, automatically rerun the GitHub job, or clear the publication reservation to recover an unknown outcome. Inspect the exact original run, result workflow/artifact, claim/hash and public delivery/package first. A deliberate new attempt requires owner-approved reconciliation under the existing publication guard; this worker adds no automatic reset command.
-- Status schema compatibility is implemented in the producer's `failure_status.valid_receipt`. A separately installed consumer pinned to old producer code must receive the same reviewed producer release through its existing deployment owner before Codex receipts can be claimed accepted. No COS source was edited here.
+- Public failure receipts keep the exact legacy 13-field wire shape. Producer validation accepts only canonical safe summaries/actions; specific allowlisted diagnostic codes remain private. Provider-free fixtures against the installed frozen COS adapter and v3 schema accept these worker stages and wording without a COS rebuild. No COS source or runtime was changed here.
 
 To stop only this worker:
 
@@ -148,6 +148,117 @@ Release owner checklist (not implementation-worker actions):
 Rollback must preserve all state and never infer again automatically. Because v1
 cannot complete this daily downstream contract, coordinate source/workflow and
 worker rollback deliberately; no paid fallback or history-reset command is provided.
+
+## Run-bound reliability checkpoints
+
+The worker retains private intermediate work at
+`$PULSE_WORKER_STATE/runs/RUN_ID-REQUEST_HASH/` (directory 0700; sealed files
+0600). It includes the original request, completed native classification,
+synthesis and extraction requests/responses, any safe transport-failure facts,
+`triaged.jsonl`, accepted `brief.md`, dispositions and accepted topics when they
+exist. Failed work is no longer deleted by temporary-directory cleanup. Raw
+model output and prompts stay local; never upload this directory to the public
+repository or include it in failure receipts.
+
+`checkpoint.json` binds every retained file digest to the exact original
+run/attempt/head/date/request hash. Its canonical digest is fsynced into the
+existing claim. Payload files are fsynced before the manifest. Normal failure
+and Python interruption seal the checkpoint; power loss/SIGKILL may leave an
+unsealed or ambiguous checkpoint, which must fail closed for owner reconciliation.
+Missing evidence cannot authorize repeating inference. Private run directories and
+recovery native request/response files expire after **30 days**, removed on the
+next existing worker poll. Only exact worker-owned path patterns are eligible;
+cleanup never follows symlinks or deletes original claims, submission markers or
+recovery idempotency receipts. Expiry therefore prevents recovery from missing
+work rather than granting new inference. No separate retention daemon is added.
+
+Public worker failures retain the actual allowlisted stage, sanitized observed
+HTTP statuses and finite producer-owned safe summary/action wording. The wire
+shape remains exactly the 13 legacy fields: `error_code` is never emitted,
+including as null. Specific allowlisted codes remain in the private claim's
+diagnostic; the builder uses them only to select safe wording. Canonical
+validation accepts legacy wording plus finite approved code-generated variants,
+not arbitrary text. No exception text, provider body, prompt or private path
+crosses the public result boundary. A waiter without a returned worker result
+reports an `execution` deadline failure, not an invented synthesis failure.
+The aggregate native `synthesis` await failure preserves a validated same-run/date
+Codex worker receipt byte-for-byte; unrelated later-stage failures replace it.
+Deploy `intel/failure_status.py` with the worker and GitHub source. Installed COS
+already accepts these stages and the exact legacy13 wire shape; frozen-adapter
+and installed-schema fixtures pass without a coordinated COS release.
+
+### Explicit local checkpoint recovery — not automatic retry
+
+`recover_checkpoint(req, observed_run, state, complete=hermes_completion)` only
+prepares a revalidated result for the existing
+[`daily_saved_output_recovery`](daily-saved-output-recovery.md) publication owner.
+It never dispatches, resets the original claim/submission/date reservation,
+repeats classification or synthesis, or performs delivery.
+
+Before calling it, the release owner must reconcile the original run/result
+artifact and confirm there is no competing active inference. Obtain any required
+model-call authorization separately. Use the unchanged checkpoint request and an
+authenticated `GitHub().get_run(req['run_id'])` observation from the existing
+GitHub owner. Do not alter the deadline or request hash. From the reviewed pinned
+release with the existing interpreter and environment, the local preparation is:
+
+```python
+# OWNER-ONLY TEMPLATE — substitute the exact reconciled private request path.
+import json
+from pathlib import Path
+from intel import local_model_worker as worker
+state = Path('/Users/troymaas/.local/share/asa-industry-news/model-worker/state')
+request_file = Path('/ACTUAL/PRIVATE/RUN_CHECKPOINT/request.json')
+req = json.loads(request_file.read_text())
+observed = worker.GitHub().get_run(req['run_id'])  # read-only authenticated identity
+result = worker.recover_checkpoint(req, observed, state)
+# The separate private recovery receipt already contains the validated result:
+# state / 'recoveries' / (req['run_id'] + '.json')
+```
+
+Admission requires the original claim, matching request and sealed checkpoint,
+all file digests and the full existing classification/brief/disposition/reference
+validators. Missing/tampered/extra/symlink evidence is rejected before inference.
+Only extraction may continue: saved completed extraction responses are replayed
+locally, with exact prompt/model identity, against the unchanged native topic
+validator. They count toward the same two-attempt ceiling. New extraction calls
+are permitted only when no prior ambiguous request exists, an attempt remains,
+and the **original** deadline has not expired. Completed valid output may be
+reconstructed after expiry with zero inference. Exhausted invalid responses or a
+request without a completed response never grant another call.
+
+An exclusive fsynced `$STATE/recoveries/RUN_ID.json` reservation prevents repeated
+or concurrent recovery spend. Successful repeats return the validated cached
+result; an interrupted/failed/unknown recovery stays blocked. Additional private
+recovery native requests/responses remain alongside this receipt. Preserve the
+original claim and all submission markers byte-for-byte. If classification or
+synthesis never completed, this helper rejects rather than starting those stages.
+
+Use the returned complete result and reviewed real receipt/source/evidence hashes
+in the **existing** saved-output admission/provenance contract. That owner still
+independently authenticates historical artifacts, marker identity, output and
+request hashes, publication-run identity and immutable publication. No local
+checkpoint or successful helper return alone authorizes publication, Slack,
+Vault, COS refresh or a new model run. The December 4 pre-repair output was
+already lost; this repair cannot reconstruct missing historical model evidence.
+
+### Coordinated activation delta (release owner; not executed by implementer)
+
+Follow the existing pinned-release/launchd installation and rollback sections
+above. Reuse the existing venv, state and OAuth home: **do not recreate or sync
+that venv** for this dependency-free repair. After review and authorized source
+promotion, create the reviewed detached release, render the existing plist with
+that exact release path and unchanged environment, lint it, boot out only
+`com.asa.industry-news.model-worker`, wait for that registration to disappear,
+then bootstrap the rendered plist. Check loaded path/configuration and a complete
+30-second polling interval. Compare `intel/local_model_worker.py`,
+`intel/failure_status.py`, `intel/update_ledger.py`, `intel/codex_inference.py` and
+the unchanged launcher against reviewed bytes. Keep the worker and GitHub source
+receipt validator aligned; no COS build is needed for the legacy13 receipts
+verified against its installed adapter/schema. Do not clear failed
+history or manually dispatch catch-up. Real model acceptance and next scheduled
+run → result artifact → ledger/package → repository/Slack/Vault/COS verification
+remain separately authorized release gates.
 
 ## Tests
 
