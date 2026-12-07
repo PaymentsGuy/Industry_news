@@ -1,0 +1,59 @@
+{
+  "brief_date": "2026-12-07",
+  "brief_id": "industry-pulse-2026-12-07",
+  "cadence": "weekday_daily",
+  "canonical_body": "# ASA Industry News Pulse \u2014 2026-12-07\n\n**Reporting interval:** 2026-12-04T06:30:00-08:00 to 2026-12-07T06:30:00-08:00\n**Candidates classified:** 35\n**Material signals:** 2\n**Classification counts:** material=2; monitor=6; noise=26; duplicate=1; needs_validation=0\n\n## Top summary\n\nTwo new signals: Lumin Digital is making BioCatch AiRE available to clients for digital-banking fraud prevention, relevant to ASA Auth and Verify positioning. NY DFS is seeking information on customer-facing AI use and oversight\u2014a governance signal, not evidence of a new rule. [REF 1][REF 2]\n\n## Material signals\n\n### Lumin adds BioCatch AiRE to client offering\n\nLumin Digital is rolling out BioCatch AiRE to its clients to help address digital-banking fraud. This channel-partner offering is relevant to ASA Auth and Verify positioning; the supplied coverage does not establish deployment scale, technical scope, or fraud-reduction results. [REF 1]\n\n### NY DFS examines customer-facing AI oversight\n\nThe New York State Department of Financial Services is asking banks, fintechs, and AI developers for details on the use and oversight of customer-facing AI deployments. The inquiry signals regulatory attention relevant to ASA\u2019s platform-wide AI governance; the supplied report does not establish new requirements or a compliance deadline. [REF 2]\n\n## Candidate disposition\n\nBoth supplied material candidates are retained as distinct new events. Neither repeats the same underlying event in the recent ledger or durable registry. No material-to-duplicate transitions were made; the existing duplicate count remains 1. The remaining dispositions are 6 monitor and 26 noise, separate from the 2 material signals. No needs-validation candidates or blocked states were supplied.\n\n## References\n\n1. Lumin Digital (blog), \"Lumin Digital rolls out BioCatch AiRE to its clients - The Paypers,\" 2026-12-04. https://news.google.com/rss/articles/CBMitwFBVV95cUxObzB4VEhwYjZTeEgyUk9YWFBOWW9ReWJ4cDZRRFlnbm1JN2JxeWRBaHFReEh1cHVaYVA2d1gwUEJ3WXFCWkhxN0QxRi1PNTFJUGZta3l6T1Z0LU5XVUhDYXo5cjduRi1tMHFZWU5uQmlsenFhMHFVcS1GSWtwLTVUT2hpUEdoRlF3NWNTbExlOWkxNXhMQTEzd3FuZFQxbGM3NW1DZUkzcEJFWVU1ODJiUlBBVlpHMU0?oc=5 \u2014 *The rollout highlights a channel partner's fraud detection capabilities, relevant to ASA Auth and Verify positioning..*\n2. Finextra, \"New York regulator seeks details of AI use in financial services,\" 2026-12-04. https://www.finextra.com/newsarticle/48858/new-york-regulator-seeks-details-of-ai-use-in-financial-services?utm_medium=rssfinextra&utm_source=finextrafeed \u2014 *The inquiry signals regulatory attention to customer-facing AI that could inform ASA's governance and oversight across the platform..*\n",
+  "classification_counts": {
+    "duplicate": 1,
+    "material": 2,
+    "monitor": 6,
+    "needs_validation": 0,
+    "noise": 26
+  },
+  "content_sha256": "01967ba1c4495718601aea013d6f08bd462319a747d212f8af984be67d1afe51",
+  "destinations": {
+    "repository": {
+      "commit_sha": null,
+      "status": "pending"
+    },
+    "slack": {
+      "attempt_count": 0,
+      "channel_id": "C0B1TPFSZKJ",
+      "client_msg_id": "d6820fdb-66d2-5e79-b52a-f71cb842a583",
+      "status": "pending",
+      "workspace_id": "T01TY2FGRT9"
+    },
+    "vault": {
+      "status": "pending"
+    }
+  },
+  "interval": {
+    "end": "2026-12-07T06:30:00-08:00",
+    "start": "2026-12-04T06:30:00-08:00"
+  },
+  "material_signal_count": 2,
+  "producer": "industry_news",
+  "signals": [
+    {
+      "classification": "material",
+      "evidence_links": [
+        "https://news.google.com/rss/articles/CBMitwFBVV95cUxObzB4VEhwYjZTeEgyUk9YWFBOWW9ReWJ4cDZRRFlnbm1JN2JxeWRBaHFReEh1cHVaYVA2d1gwUEJ3WXFCWkhxN0QxRi1PNTFJUGZta3l6T1Z0LU5XVUhDYXo5cjduRi1tMHFZWU5uQmlsenFhMHFVcS1GSWtwLTVUT2hpUEdoRlF3NWNTbExlOWkxNXhMQTEzd3FuZFQxbGM3NW1DZUkzcEJFWVU1ODJiUlBBVlpHMU0?oc=5"
+      ],
+      "signal_id": "signal-ca81b5566f6a1a2a4752698f",
+      "title": "Lumin adds BioCatch AiRE to client offering"
+    },
+    {
+      "classification": "material",
+      "evidence_links": [
+        "https://www.finextra.com/newsarticle/48858/new-york-regulator-seeks-details-of-ai-use-in-financial-services?utm_medium=rssfinextra&utm_source=finextrafeed"
+      ],
+      "signal_id": "signal-ee2c37afef45bdd93cbed82a",
+      "title": "NY DFS examines customer-facing AI oversight"
+    }
+  ],
+  "source_repository_path": "intel/2026-12-07/brief.md",
+  "status": "pending",
+  "transaction_id": "brief-delivery-afe01767e7aaeffa04928e829b7a723e2aede80d61d180d423c4d4e289bbedff",
+  "version": 2,
+  "workflow_run_id": "47842659277"
+}

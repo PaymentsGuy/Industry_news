@@ -2,6 +2,54 @@
   "schema_version": 1,
   "topics": [
     {
+      "topic_key": "nydfs_customer_facing_ai_oversight",
+      "first_covered": "2026-12-07",
+      "last_covered": "2026-12-07",
+      "entities": [
+        "New York State Department of Financial Services"
+      ],
+      "roadmap_areas": [
+        "horizontal"
+      ],
+      "events": [
+        {
+          "covered_on": "2026-12-07",
+          "summary": "New York DFS is seeking information on customer-facing AI use and oversight from banks, fintechs, and AI developers, without establishing new requirements or compliance deadlines.",
+          "source_urls": [
+            "https://www.finextra.com/newsarticle/48858/new-york-regulator-seeks-details-of-ai-use-in-financial-services?utm_medium=rssfinextra&utm_source=finextrafeed"
+          ],
+          "source_dates": [
+            "2026-12-04"
+          ]
+        }
+      ]
+    },
+    {
+      "topic_key": "lumin_biocatch_aire",
+      "first_covered": "2026-12-07",
+      "last_covered": "2026-12-07",
+      "entities": [
+        "BioCatch",
+        "Lumin Digital"
+      ],
+      "roadmap_areas": [
+        "auth",
+        "verify"
+      ],
+      "events": [
+        {
+          "covered_on": "2026-12-07",
+          "summary": "Lumin Digital is offering BioCatch AiRE to clients for digital-banking fraud prevention; deployment scale, technical scope, and fraud-reduction results remain unestablished.",
+          "source_urls": [
+            "https://news.google.com/rss/articles/CBMitwFBVV95cUxObzB4VEhwYjZTeEgyUk9YWFBOWW9ReWJ4cDZRRFlnbm1JN2JxeWRBaHFReEh1cHVaYVA2d1gwUEJ3WXFCWkhxN0QxRi1PNTFJUGZta3l6T1Z0LU5XVUhDYXo5cjduRi1tMHFZWU5uQmlsenFhMHFVcS1GSWtwLTVUT2hpUEdoRlF3NWNTbExlOWkxNXhMQTEzd3FuZFQxbGM3NW1DZUkzcEJFWVU1ODJiUlBBVlpHMU0?oc=5"
+          ],
+          "source_dates": [
+            "2026-12-04"
+          ]
+        }
+      ]
+    },
+    {
       "topic_key": "pocketnest_nymbus_embedded_wellness",
       "first_covered": "2026-12-03",
       "last_covered": "2026-12-03",
