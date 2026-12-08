@@ -27,7 +27,16 @@
       "workspace_id": "T01TY2FGRT9"
     },
     "vault": {
-      "status": "pending"
+      "brief_id": "industry-pulse-2026-12-08",
+      "content_sha256": "5c80fc127e8cc46cc3f9e987e12f023d89e9ae5d9aa84b926f1b40fffffaf49b",
+      "destination": "vault",
+      "readback": true,
+      "receipt_id": "vault-receipt-d6fb3674df3cc04d698a074a74017771240ce1d550d6f53c4541192b8e9b299f",
+      "signature": "efbdfc20cbb19ff5dafa55d229084d96b5aeb627ac15243d0eea7d8001262137",
+      "status": "verified",
+      "transaction_id": "brief-delivery-857fca16c357b8f846f58ddab1dd50a4947683e76fb137a0e4756e92d4aa5762",
+      "vault_file_sha256": "0c39bedc9cb2ad373427aa587036b54ad0ce3d9f3cebc7a05f346a04f46c2a81",
+      "vault_path": "Atlas/competitive-intel/intelligence-briefs/2026-12-08 - ASA Intelligence Brief.md"
     }
   },
   "interval": {
@@ -64,7 +73,7 @@
     }
   ],
   "source_repository_path": "intel/2026-12-08/brief.md",
-  "status": "partial_delivery",
+  "status": "fully_delivered",
   "transaction_id": "brief-delivery-857fca16c357b8f846f58ddab1dd50a4947683e76fb137a0e4756e92d4aa5762",
   "version": 2,
   "workflow_run_id": "48082174373"
