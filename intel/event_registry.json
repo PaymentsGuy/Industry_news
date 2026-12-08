@@ -2,6 +2,49 @@
   "schema_version": 1,
   "topics": [
     {
+      "topic_key": "occ_sean_flowers_ciso",
+      "first_covered": "2026-12-08",
+      "last_covered": "2026-12-08",
+      "entities": [
+        "Office of the Comptroller of the Currency",
+        "Sean Flowers"
+      ],
+      "roadmap_areas": [],
+      "events": [
+        {
+          "covered_on": "2026-12-08",
+          "summary": "Sean Flowers was appointed chief information security officer at the Office of the Comptroller of the Currency, with no policy or supervisory change described.",
+          "source_urls": [
+            "https://news.google.com/rss/articles/CBMijgFBVV95cUxObDdMd0ZuV0VNQTZSd0VoRFlyU1kyME9xb3JDR0Y0U1FjV25SbUstOUpvTnNOSThJRlczZ2lUajY4X21yQ0pBZ1Y4Vk0td29OeGRvZXhNSm1WMDhZZlZkVEF2anpOeGpTd1JCMUpRcWZqWmJFamlqcXpDTExRYzg1eTdNb3l3dXlEa0pEYWNR?oc=5"
+          ],
+          "source_dates": [
+            "2026-12-08"
+          ]
+        }
+      ]
+    },
+    {
+      "topic_key": "jack_henry_ai_sar_narratives",
+      "first_covered": "2026-12-08",
+      "last_covered": "2026-12-08",
+      "entities": [
+        "Jack Henry"
+      ],
+      "roadmap_areas": [],
+      "events": [
+        {
+          "covered_on": "2026-12-08",
+          "summary": "Jack Henry introduced AI-assisted SAR narrative drafting in Financial Crimes Defender; headline-level coverage establishes no deployment scale, performance results, or technical scope beyond narrative assistance.",
+          "source_urls": [
+            "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOajhWbWE1blY3c1Zzem8ydnFudFBWQTRXalJ1czN1U29mNXc0VTVkcEd5UjNqbVpBV3gyOTN3Ui1Gdk00Qms5Y1JTUjRMV1ByU1dLYmNRVU5qcmhoYko4eGpmNXNuay1wN0hNaERqX0prbWlNMElzUEFmcHY5ajU3eGk3VkZIX0tmWl94SWl0M1FlbkQ5dWRmQnFDVm1fanhkcEJfdC1tTjNmMTJUcEJJM2QyTGo5dWRpOTAxTTg4cnFXVE5xRldnYUtobzdEeFhXbTRpag?oc=5"
+          ],
+          "source_dates": [
+            "2026-12-08"
+          ]
+        }
+      ]
+    },
+    {
       "topic_key": "nydfs_customer_facing_ai_oversight",
       "first_covered": "2026-12-07",
       "last_covered": "2026-12-07",
