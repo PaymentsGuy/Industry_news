@@ -1,0 +1,42 @@
+{
+  "brief_date": "2026-12-10",
+  "brief_id": "industry-pulse-2026-12-10",
+  "cadence": "weekday_daily",
+  "canonical_body": "# ASA Industry News Pulse \u2014 2026-12-10\n\n**Reporting interval:** 2026-12-09T06:30:00-08:00 to 2026-12-10T06:30:00-08:00\n**Candidates classified:** 34\n**Material signals:** 0\n**Classification counts:** material=0; monitor=4; noise=23; duplicate=2; needs_validation=5\n\n## Top summary\n\nNo evidence-backed material signals in this interval. The sole material candidate repeats the previously covered OCC fintech venture-fund investment event without establishing a material new fact. [REF 1]\n\n## Material signals\n\nNo evidence-backed material signals in this interval.\n\n## Candidate disposition\n\nOf 34 candidates, none remain material: 4 are monitor, 23 noise, 2 duplicate, and 5 needs_validation. The five needs-validation candidates remain unresolved; no item-level details were supplied.\n\nThe OCC investment article is excluded as a duplicate of historical topic `occ_fintech_fund_investment`, covered on December 3. Its headline-level evidence adds no established eligibility conditions, effective timing, or other material change to that event. Although the catalog labels the publisher \u201cOCC (newsroom),\u201d the supplied RSS item identifies The Fintech Times; it does not establish primary-source confirmation. [REF 1]\n\n## References\n\n1. OCC (newsroom), \"OCC confirms national banks can invest in fintech venture capital funds - The Fintech Times,\" 2026-12-09. https://news.google.com/rss/articles/CBMipwFBVV95cUxQSGZReEFWZjBpXzVnQ0txMWJsZG42MHBaV1J6dUgwZFlBQlp4V3EyVFRqbTJBUEpSMkROa0lxMDBHRkRRdWV0aVpoRG5HWFBSUGRtY3A5N0ZtdGZHY280TjZkXzB5a241LVQ5VlY4NzloN1p2Ulc2MFdMVGZVM3FDQ1RKeWVlVE9YbkFMaXFyampWOGxKRU44NlV3VzlzdE1xdFRObS12NA?oc=5 \u2014 *This regulatory clarification could affect bank-fintech investment relationships relevant to ASA's FI partnerships, though no direct ASA impact is stated..*\n",
+  "classification_counts": {
+    "duplicate": 2,
+    "material": 0,
+    "monitor": 4,
+    "needs_validation": 5,
+    "noise": 23
+  },
+  "content_sha256": "6a181a06df0b53f46a9ac1a2751bee09ee976aee0c8b68d4d067e0261a361df6",
+  "destinations": {
+    "repository": {
+      "commit_sha": null,
+      "status": "pending"
+    },
+    "slack": {
+      "attempt_count": 0,
+      "channel_id": "C0B1TPFSZKJ",
+      "client_msg_id": "95a13080-084e-5e49-ae1d-1f9d663ce6c8",
+      "status": "pending",
+      "workspace_id": "T01TY2FGRT9"
+    },
+    "vault": {
+      "status": "pending"
+    }
+  },
+  "interval": {
+    "end": "2026-12-10T06:30:00-08:00",
+    "start": "2026-12-09T06:30:00-08:00"
+  },
+  "material_signal_count": 0,
+  "producer": "industry_news",
+  "signals": [],
+  "source_repository_path": "intel/2026-12-10/brief.md",
+  "status": "pending",
+  "transaction_id": "brief-delivery-6ba829432820261caefbad81a135509a9f8a2402977958010b85de8c90729cab",
+  "version": 2,
+  "workflow_run_id": "48568561467"
+}
