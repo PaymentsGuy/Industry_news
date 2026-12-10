@@ -13,14 +13,21 @@ QUIET = ('# ASA Industry News Pulse — 2026-11-23\n\n## Top summary\n\nNo mater
          'All candidates classified.\n\n## References\n')
 
 
+MATERIAL = ('# ASA Industry News Pulse — 2026-11-23\n\n## Top summary\n\nPublic signal.\n\n'
+            '## Material signals\n\n### Signal 1\n\nPublic change [REF 1].\n\n'
+            '## Candidate disposition\n\nAll candidates classified.\n\n## References\n')
+TOPICS = json.dumps([dict(topic_key='public_change', summary='Public change.', entities=[], roadmap_areas=[],
+                          source_urls=['https://example.org/news'], source_dates=['2026-11-23'])])
+
+
 def completion(calls, extraction='bad', crash=False):
     def complete(**kw):
         prompt = kw['messages'][0]['content']; calls.append(kw)
-        if kw['model'] == 'gpt-6-luna': return json.dumps([classified()])
+        if kw['model'] == 'gpt-6-luna': return json.dumps([{**classified(), 'classification':'material', 'relevance_score':2}])
         if prompt.startswith('You are extracting'):
             if crash: raise KeyboardInterrupt()
             return extraction
-        return QUIET
+        return MATERIAL
     return complete
 
 
@@ -98,7 +105,7 @@ def test_checkpoint_recovery_never_repeats_classification_or_synthesis(tmp_path)
     def extract_only(**kw):
         calls.append(kw)
         assert kw['messages'][0]['content'].startswith('You are extracting')
-        return '[]'
+        return TOPICS
     result = m.recover_checkpoint(req, run(), tmp_path, extract_only)
     assert result['status'] == 'succeeded'
     m.validate_result(req, result)
@@ -187,7 +194,7 @@ def test_recovery_ambiguous_native_extraction_never_repeats(tmp_path):
 
 def test_terminal_checkpoint_reuses_completed_extraction_after_deadline(tmp_path, monkeypatch):
     m = module(); req = request(); calls = []
-    result = m.process(req, run(), tmp_path, lambda r,w:m.execute_request(r,w,completion(calls,extraction='[]')))
+    result = m.process(req, run(), tmp_path, lambda r,w:m.execute_request(r,w,completion(calls,extraction=TOPICS)))
     assert result['status'] == 'succeeded'
     monkeypatch.setattr(m.time, 'time', lambda:req['deadline_unix'] + 1)
     observed = {**run(), 'status':'completed','conclusion':'failure'}
@@ -210,7 +217,7 @@ def test_recovered_checkpoint_enters_existing_saved_output_admission(tmp_path):
     import hashlib
     from intel import daily_saved_output_recovery as publication
     m = module(); req, _ = interrupted(tmp_path)
-    result = m.recover_checkpoint(req, run(), tmp_path, lambda **_:'[]')
+    result = m.recover_checkpoint(req, run(), tmp_path, lambda **_:TOPICS)
     source = {**run(), 'status':'completed', 'conclusion':'failure',
               'display_title':'Industry News Pulse checkpoint-test'}
     actual = {**source, 'id':456, 'path':publication.WORKFLOW,
@@ -248,7 +255,7 @@ def test_checkpoint_reuses_invalid_completed_extraction_only_corrects_once(tmp_p
     with pytest.raises(KeyboardInterrupt):
         m.process(req, run(), tmp_path, lambda r,w:m.execute_request(r,w,completion(calls)))
     monkeypatch.setattr(m, 'extract_daily_topics', original)
-    def corrected(**kw): calls.append(kw); return '[]'
+    def corrected(**kw): calls.append(kw); return TOPICS
     recovered = m.recover_checkpoint(req, run(), tmp_path, corrected)
     assert recovered['status'] == 'succeeded'
     assert len(calls) == 4
@@ -410,7 +417,7 @@ def test_recovery_reservation_and_parent_link_are_fsynced_before_completion(tmp_
         assert events == ['reservation', 'recoveries', 'state', 'request', 'recoveries', 'completion']
         assert json.loads(receipt.read_text()) == {'request_hash':req['request_hash'], 'status':'unknown'}
         assert kwargs['messages'][0]['content'].startswith('You are extracting')
-        return '[]'
+        return TOPICS
     assert m.recover_checkpoint(req, run(), tmp_path, complete)['status'] == 'succeeded'
 
 

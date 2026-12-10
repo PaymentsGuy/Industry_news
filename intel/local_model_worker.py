@@ -236,6 +236,14 @@ def hermes_completion(*, model, messages, home=None, deadline=None, **_):
 
 
 def extract_daily_topics(brief, complete):
+    # A validated zero-material report has no new ledger topics, even when its
+    # disposition references previously covered stories. Do not ask a model to
+    # rediscover that deterministic contract or spend a correction on duplicates.
+    validate_daily_pulse(brief)
+    from intel.routing_contract import extract_daily_pulse_metadata
+    counts, _ = extract_daily_pulse_metadata(brief, 'topic-validation')
+    if counts['material'] == 0:
+        return validate_daily_topics([], brief)
     # Fixed application-owned operation in the original durable claim, not remote code.
     prompt = EXTRACTION_PROMPT.replace(
         'Return ONLY a JSON array.',

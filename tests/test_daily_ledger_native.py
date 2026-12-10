@@ -168,14 +168,14 @@ def test_native_result_materializes_only_brief_bound_topics(tmp_path):
 def test_topic_timeout_keeps_claim_and_never_repeats_native_call(tmp_path):
     from test_local_model_worker import request, run, classified
     req = request(); calls = []
-    quiet = saved_brief(False)
-    # Synthesis remains native with its own source-bound metadata materialization.
-    quiet = quiet.replace('2026-11-30', '2026-11-23')
+    from test_pulse_reliability import MATERIAL
+    # A material brief exercises the model extraction timeout; quiet briefs do not infer.
+    material = MATERIAL
     def complete(**kw):
         calls.append(kw['model'])
-        if kw['model'] == worker.MODELS['classify']: return json.dumps([classified()])
+        if kw['model'] == worker.MODELS['classify']: return json.dumps([{**classified(), 'classification':'material', 'relevance_score':2}])
         if kw['messages'][0]['content'].startswith('You are extracting'): raise TimeoutError('private response')
-        return quiet
+        return material
     result = worker.process(req, run(), tmp_path/'state', lambda r,w: worker.execute_request(r,w,complete))
     assert result['status'] == 'failed'
     assert len(calls) == 3

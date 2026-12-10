@@ -130,7 +130,7 @@ def test_native_synthesis_exact_model_no_paid_fallback(monkeypatch, tmp_path):
         models.append(kw['model'])
         return json.dumps([classified()]) if kw['model'] == 'gpt-6-luna' else '[]'
     result = m.execute_request(request(), tmp_path, complete)
-    assert models == ['gpt-6-luna', 'gpt-6.1-sol', 'gpt-6.1-sol']
+    assert models == ['gpt-6-luna', 'gpt-6.1-sol']
     assert 'No evidence-backed material signals' in result['brief']
     assert result['topics'] == []
 
@@ -240,7 +240,7 @@ def test_real_native_pipeline_and_fake_github_success(tmp_path):
     m.poll_once(gh, tmp_path/'state', lambda r,w: m.execute_request(r,w,complete))
     assert gh.results[-1]['status'] == 'succeeded'
     m.await_result(req, gh, tmp_path/'out', timeout=1, interval=0)
-    assert calls == ['gpt-6-luna','gpt-6.1-sol','gpt-6.1-sol']
+    assert calls == ['gpt-6-luna','gpt-6.1-sol']
     assert json.loads((tmp_path/'out/triaged.jsonl').read_text())['_source_item'] == item()
     assert '**Candidates classified:** 1' in (tmp_path/'out/brief.md').read_text()
     assert (tmp_path/'out/synthesis-dispositions.json').is_file()
