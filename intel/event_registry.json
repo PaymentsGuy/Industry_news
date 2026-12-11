@@ -2,6 +2,28 @@
   "schema_version": 1,
   "topics": [
     {
+      "topic_key": "us_bank_fis_investor_accounting",
+      "first_covered": "2026-12-11",
+      "last_covered": "2026-12-11",
+      "entities": [
+        "FIS",
+        "U.S. Bank"
+      ],
+      "roadmap_areas": [],
+      "events": [
+        {
+          "covered_on": "2026-12-11",
+          "summary": "U.S. Bank launched an investor accounting platform using FIS Private Capital Suite for alternative-investment services, with no established need to change ASA’s roadmap.",
+          "source_urls": [
+            "https://finovate.com/u-s-bank-taps-fis-to-modernize-alternative-investment-services/"
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      ]
+    },
+    {
       "topic_key": "occ_sean_flowers_ciso",
       "first_covered": "2026-12-08",
       "last_covered": "2026-12-08",

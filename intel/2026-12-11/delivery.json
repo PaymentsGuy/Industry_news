@@ -1,0 +1,51 @@
+{
+  "brief_date": "2026-12-11",
+  "brief_id": "industry-pulse-2026-12-11",
+  "cadence": "weekday_daily",
+  "canonical_body": "# ASA Industry News Pulse \u2014 2026-12-11\n\n**Reporting interval:** 2026-12-10T06:30:00-08:00 to 2026-12-11T06:30:00-08:00\n**Candidates classified:** 26\n**Material signals:** 1\n**Classification counts:** material=1; monitor=9; noise=14; duplicate=0; needs_validation=2\n\n## Top summary\n\nU.S. Bank has launched an FIS-powered investor accounting platform for its alternative-investment services. This is a live FIS implementation, but its specialized scope does not establish a need to change ASA\u2019s roadmap. [REF 1]\n\n## Material signals\n\n### U.S. Bank goes live with FIS investor accounting\n\nU.S. Bank launched an investor accounting platform using FIS Private Capital Suite as part of a multiyear modernization of its alternative-investment services. The launch addresses growing demand for private equity, private credit, and other private-market investments. [REF 1]\n\n**ASA relevance:** A material implementation by a watched channel partner, rather than evidence of new capabilities directly overlapping ASA\u2019s roadmap. The supplied coverage establishes a live deployment but provides no implementation scale, commercial terms, or measured operating results. [REF 1]\n\n## Candidate disposition\n\nRetained the single material candidate as a distinct new event; no matching underlying event appears in the supplied recent ledger or durable registry, so no duplicate exclusion applies. The remaining classifications are unchanged: nine monitor, 14 noise, and two needs-validation candidates. Details of the two needs-validation items were not supplied; their validation status remains unresolved, and they are excluded from the material set.\n\n## References\n\n1. Finovate, \"U.S. Bank Taps FIS to Modernize Alternative Investment Services,\" 2026-12-10. https://finovate.com/u-s-bank-taps-fis-to-modernize-alternative-investment-services/ \u2014 *The deployment is a material FIS implementation, though its alternative-investment focus does not directly force a change to ASA's roadmap..*\n",
+  "classification_counts": {
+    "duplicate": 0,
+    "material": 1,
+    "monitor": 9,
+    "needs_validation": 2,
+    "noise": 14
+  },
+  "content_sha256": "00285b1dfc7449b628a63d3728320dfdead9f7957399bb6d3d4b70d49bd3a286",
+  "destinations": {
+    "repository": {
+      "commit_sha": null,
+      "status": "pending"
+    },
+    "slack": {
+      "attempt_count": 0,
+      "channel_id": "C0B1TPFSZKJ",
+      "client_msg_id": "ccc5b58d-d5b4-5e02-9ecb-a4723e04c0aa",
+      "status": "pending",
+      "workspace_id": "T01TY2FGRT9"
+    },
+    "vault": {
+      "status": "pending"
+    }
+  },
+  "interval": {
+    "end": "2026-12-11T06:30:00-08:00",
+    "start": "2026-12-10T06:30:00-08:00"
+  },
+  "material_signal_count": 1,
+  "producer": "industry_news",
+  "signals": [
+    {
+      "classification": "material",
+      "evidence_links": [
+        "https://finovate.com/u-s-bank-taps-fis-to-modernize-alternative-investment-services/"
+      ],
+      "signal_id": "signal-cc6dc2658474cf980a933f33",
+      "title": "U.S. Bank goes live with FIS investor accounting"
+    }
+  ],
+  "source_repository_path": "intel/2026-12-11/brief.md",
+  "status": "pending",
+  "transaction_id": "brief-delivery-448628b46e4b7b151fb48d6244574d40fac726abe73898e7e6a7cc31104f38b9",
+  "version": 2,
+  "workflow_run_id": "48803018545"
+}
