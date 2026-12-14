@@ -2,6 +2,118 @@
   "schema_version": 1,
   "topics": [
     {
+      "topic_key": "truelayer_claude_bank_data",
+      "first_covered": "2026-12-14",
+      "last_covered": "2026-12-14",
+      "entities": [
+        "Claude",
+        "TrueLayer"
+      ],
+      "roadmap_areas": [
+        "compass",
+        "vault"
+      ],
+      "events": [
+        {
+          "covered_on": "2026-12-14",
+          "summary": "TrueLayer launched UK bank-data access through Claude for financial planning, providing a competitive reference for ASA Vault and Compass without established adoption or payment-execution capabilities.",
+          "source_urls": [
+            "https://finovate.com/truelayer-brings-open-banking-to-claude/"
+          ],
+          "source_dates": [
+            "2026-12-11"
+          ]
+        }
+      ]
+    },
+    {
+      "topic_key": "fincen_cannabis_sar_guidance",
+      "first_covered": "2026-12-14",
+      "last_covered": "2026-12-14",
+      "entities": [
+        "FinCEN"
+      ],
+      "roadmap_areas": [],
+      "events": [
+        {
+          "covered_on": "2026-12-14",
+          "summary": "FinCEN replaced its 2014 cannabis-banking guidance, indicating cannabis banking does not always warrant suspicious activity reports, without specifying exceptions or establishing direct ASA product requirements.",
+          "source_urls": [
+            "https://www.bankingdive.com/news/banking-cannabis-doesnt-always-warrant-a-sar-fincen-says/877112/"
+          ],
+          "source_dates": [
+            "2026-12-11"
+          ]
+        }
+      ]
+    },
+    {
+      "topic_key": "fdic_staff_cuts_stablecoin_rule",
+      "first_covered": "2026-12-14",
+      "last_covered": "2026-12-14",
+      "entities": [
+        "FDIC"
+      ],
+      "roadmap_areas": [],
+      "events": [
+        {
+          "covered_on": "2026-12-14",
+          "summary": "FDIC announced 243 employee cuts tied largely to supervisory consolidation; it also finalized a stablecoin rule without supplied provisions or effective date, establishing no direct ASA requirement.",
+          "source_urls": [
+            "https://www.bankingdive.com/news/fdic-budget-staff-cuts-stablecoin-hill-consolidation-large-bank-supervision/877109/"
+          ],
+          "source_dates": [
+            "2026-12-11"
+          ]
+        }
+      ]
+    },
+    {
+      "topic_key": "alkami_tampa_bay_federal_selection",
+      "first_covered": "2026-12-14",
+      "last_covered": "2026-12-14",
+      "entities": [
+        "Alkami",
+        "Tampa Bay Federal Credit Union"
+      ],
+      "roadmap_areas": [],
+      "events": [
+        {
+          "covered_on": "2026-12-14",
+          "summary": "Tampa Bay Federal Credit Union selected Alkami’s digital banking platform with planned self-service tools and financial insights, strengthening its credit-union distribution presence without establishing deployment or outcomes.",
+          "source_urls": [
+            "https://www.alkami.com/news/tampa-bay-federal-credit-union-selects-alkami-to-transform-its-digital-banking-experience/"
+          ],
+          "source_dates": [
+            "2026-12-11"
+          ]
+        }
+      ]
+    },
+    {
+      "topic_key": "affirm_fdic_bank_approval",
+      "first_covered": "2026-12-14",
+      "last_covered": "2026-12-14",
+      "entities": [
+        "Affirm",
+        "FDIC"
+      ],
+      "roadmap_areas": [],
+      "events": [
+        {
+          "covered_on": "2026-12-14",
+          "summary": "Affirm received FDIC deposit-insurance approval supporting industrial bank entry and targets a bank launch next summer; coverage establishes no direct ASA roadmap impact.",
+          "source_urls": [
+            "https://www.bankingdive.com/news/affirm-fdic-bank-charter-approval-nevada/877102/",
+            "https://www.finextra.com/newsarticle/48890/bnpl-provider-affirm-gets-fdic-approval-to-establish-a-bank?utm_medium=rssfinextra&utm_source=finextrafeed"
+          ],
+          "source_dates": [
+            "2026-12-11"
+          ]
+        }
+      ]
+    },
+    {
       "topic_key": "us_bank_fis_investor_accounting",
       "first_covered": "2026-12-11",
       "last_covered": "2026-12-11",
