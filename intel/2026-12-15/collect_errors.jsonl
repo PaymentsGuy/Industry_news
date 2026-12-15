@@ -1,0 +1,7 @@
+{"source": "Section 1033 regulatory rewrite (blog)", "url": "https://news.google.com/rss/search?q=%22Section+1033%22+CFPB+open+banking&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "On-device inference / privacy-preserving compute (blog)", "url": "https://news.google.com/rss/search?q=%22on-device+AI%22+OR+%22privacy-preserving%22+financial&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Fraud trends (deepfakes, social engineering) (blog)", "url": "https://news.google.com/rss/search?q=deepfake+OR+%22synthetic+identity%22+banking+fraud&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "The Financial Brand", "url": "https://news.google.com/rss/search?q=site:thefinancialbrand.com&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Bank Automation News", "url": "https://bankautomationnews.com/feed/", "error": "parse failure: <unknown>:15:4: mismatched tag"}
+{"source": "Fintech Business Weekly (Mikula)", "url": "https://fintechbusinessweekly.substack.com/feed", "error": "parse failure: <unknown>:2:1326: not well-formed (invalid token)"}
+{"source": "Fintech Takes (Alex Johnson)", "url": "https://fintechtakes.substack.com/feed", "error": "parse failure: <unknown>:2:1326: not well-formed (invalid token)"}

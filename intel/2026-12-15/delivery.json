@@ -1,0 +1,59 @@
+{
+  "brief_date": "2026-12-15",
+  "brief_id": "industry-pulse-2026-12-15",
+  "cadence": "weekday_daily",
+  "canonical_body": "# ASA Industry News Pulse \u2014 2026-12-15\n\n**Reporting interval:** 2026-12-14T06:30:00-08:00 to 2026-12-15T06:30:00-08:00\n**Candidates classified:** 39\n**Material signals:** 2\n**Classification counts:** material=2; monitor=6; noise=23; duplicate=2; needs_validation=6\n\n## Top summary\n\nTwo material developments: Infinite integrated Socure RiskOS for identity and risk decisioning in stablecoin payments, adjacent to ASA Verify and Pay. Plaid is powering Perplexity\u2019s Personal CFO in the UK and Europe\u2014a geographic expansion relevant to ASA Compass and One View, not a new underlying partnership. Neither supplied item establishes adoption scale or commercial outcomes. [REF 1][REF 2]\n\n## Material signals\n\n### Socure RiskOS integrated into Infinite\u2019s stablecoin payments\n\nInfinite integrated Socure RiskOS to support identity verification and risk decisioning for stablecoin payments. This connects identity checks with payment workflows, making it relevant to ASA Verify and Pay, although the reported use case is specifically stablecoin payments. The supplied evidence is headline-level and does not establish deployment scale, technical scope, or measured results. [REF 1]\n\n### Plaid\u2013Perplexity expands to the UK and Europe\n\nPlaid says it powers Perplexity\u2019s Personal CFO in the UK and Europe. The material new fact is geographic expansion of the previously covered integration, rather than a new partnership. For ASA Compass and One View, this extends the competitive reference for account-connected AI financial assistance into additional markets; the supplied excerpt does not establish country-by-country availability, adoption, or payment-execution capabilities. [REF 2]\n\n## Candidate disposition\n\nBoth supplied material candidates are retained as distinct events. The Plaid\u2013Perplexity item adds a material geographic expansion to historical coverage; the Infinite\u2013Socure integration is a separate event from prior Socure digital-asset partnerships. No material-to-duplicate transitions were made. Final counts remain material=2, monitor=6, noise=23, duplicate=2, and needs_validation=6, totaling 39. Six candidates remain in needs-validation status; their details and any specific blockers were not supplied.\n\n## References\n\n1. Socure (blog), \"Infinite Integrates Socure RiskOS to Enhance Identity Verification and Risk Decisioning for Stablecoin Payments - StreetInsider,\" 2026-12-15. https://news.google.com/rss/articles/CBMi_wFBVV95cUxQNWNSeEo4dGZTZTJzdk1KOEJ5eENyU0NGMVlQOThQdFZyWmlkSDF6bV9Nejc1OEowT240alJtYWQyUXZfUzVRSDBRWHVIMm9ZTUNIVVNVUjVmY2RwX1E1MjhSRUZwa09sRFRqbmZHWE1ERmZUOEtpY3lQQWUxVlJFZzRmWndjcHljY1k3Rm5xV2V3bW1ZbGZxTzA4S0VPNlQ4cUpWWUVPRXpzN2RYSGFNWmt3NWlWR2pLc1VPYzFRbDJOZWJoSXRYcDh6Nl81N2ZBUHdOZlRfVzJYWFM2QnFVQ1NlOGtGMUFlTlNnUnpGZVQ0TGp5TW9LWHpEeXVJbGc?oc=5 \u2014 *The integration connects identity verification with payments, adjacent to ASA Verify and ASA Pay, though it concerns stablecoin payments..*\n2. Plaid (blog), \"Perplexity\u2019s Personal CFO comes to the UK and Europe,\" 2026-12-15. https://plaid.com/blog/perplexity-personal-cfo-europe/ \u2014 *This extends a competitor's account-connected AI insights into new markets, relevant to ASA Compass and One View positioning..*\n",
+  "classification_counts": {
+    "duplicate": 2,
+    "material": 2,
+    "monitor": 6,
+    "needs_validation": 6,
+    "noise": 23
+  },
+  "content_sha256": "a359c3fe9253132ea90aab7b9a4c63c9b2dfed979acaae7b8dc505df1c79f027",
+  "destinations": {
+    "repository": {
+      "commit_sha": null,
+      "status": "pending"
+    },
+    "slack": {
+      "attempt_count": 0,
+      "channel_id": "C0B1TPFSZKJ",
+      "client_msg_id": "6fdfc70c-a855-5c34-9fc6-0888aa617225",
+      "status": "pending",
+      "workspace_id": "T01TY2FGRT9"
+    },
+    "vault": {
+      "status": "pending"
+    }
+  },
+  "interval": {
+    "end": "2026-12-15T06:30:00-08:00",
+    "start": "2026-12-14T06:30:00-08:00"
+  },
+  "material_signal_count": 2,
+  "producer": "industry_news",
+  "signals": [
+    {
+      "classification": "material",
+      "evidence_links": [
+        "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQNWNSeEo4dGZTZTJzdk1KOEJ5eENyU0NGMVlQOThQdFZyWmlkSDF6bV9Nejc1OEowT240alJtYWQyUXZfUzVRSDBRWHVIMm9ZTUNIVVNVUjVmY2RwX1E1MjhSRUZwa09sRFRqbmZHWE1ERmZUOEtpY3lQQWUxVlJFZzRmWndjcHljY1k3Rm5xV2V3bW1ZbGZxTzA4S0VPNlQ4cUpWWUVPRXpzN2RYSGFNWmt3NWlWR2pLc1VPYzFRbDJOZWJoSXRYcDh6Nl81N2ZBUHdOZlRfVzJYWFM2QnFVQ1NlOGtGMUFlTlNnUnpGZVQ0TGp5TW9LWHpEeXVJbGc?oc=5"
+      ],
+      "signal_id": "signal-3d54155180e12ff2331f0327",
+      "title": "Socure RiskOS integrated into Infinite\u2019s stablecoin payments"
+    },
+    {
+      "classification": "material",
+      "evidence_links": [
+        "https://plaid.com/blog/perplexity-personal-cfo-europe/"
+      ],
+      "signal_id": "signal-81d1b5c541e8352b20640c0c",
+      "title": "Plaid\u2013Perplexity expands to the UK and Europe"
+    }
+  ],
+  "source_repository_path": "intel/2026-12-15/brief.md",
+  "status": "pending",
+  "transaction_id": "brief-delivery-a36bfe57e17999dd741eb0a565a413b76089425d77814304dbb92b4fbea7d45a",
+  "version": 2,
+  "workflow_run_id": "49563618209"
+}

@@ -2,6 +2,56 @@
   "schema_version": 1,
   "topics": [
     {
+      "topic_key": "plaid_perplexity_personal_cfo",
+      "first_covered": "2026-12-15",
+      "last_covered": "2026-12-15",
+      "entities": [
+        "Perplexity",
+        "Plaid"
+      ],
+      "roadmap_areas": [
+        "compass",
+        "one_view"
+      ],
+      "events": [
+        {
+          "covered_on": "2026-12-15",
+          "summary": "Plaid-powered Perplexity Personal CFO expanded to the UK and Europe, extending an existing integration; country-level availability, adoption, and payment-execution capabilities were not established.",
+          "source_urls": [
+            "https://plaid.com/blog/perplexity-personal-cfo-europe/"
+          ],
+          "source_dates": [
+            "2026-12-15"
+          ]
+        }
+      ]
+    },
+    {
+      "topic_key": "infinite_socure_riskos_stablecoin",
+      "first_covered": "2026-12-15",
+      "last_covered": "2026-12-15",
+      "entities": [
+        "Infinite",
+        "Socure"
+      ],
+      "roadmap_areas": [
+        "pay",
+        "verify"
+      ],
+      "events": [
+        {
+          "covered_on": "2026-12-15",
+          "summary": "Infinite integrated Socure RiskOS for identity verification and risk decisioning in stablecoin payments; deployment scale, technical scope, and measured results were not established.",
+          "source_urls": [
+            "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQNWNSeEo4dGZTZTJzdk1KOEJ5eENyU0NGMVlQOThQdFZyWmlkSDF6bV9Nejc1OEowT240alJtYWQyUXZfUzVRSDBRWHVIMm9ZTUNIVVNVUjVmY2RwX1E1MjhSRUZwa09sRFRqbmZHWE1ERmZUOEtpY3lQQWUxVlJFZzRmWndjcHljY1k3Rm5xV2V3bW1ZbGZxTzA4S0VPNlQ4cUpWWUVPRXpzN2RYSGFNWmt3NWlWR2pLc1VPYzFRbDJOZWJoSXRYcDh6Nl81N2ZBUHdOZlRfVzJYWFM2QnFVQ1NlOGtGMUFlTlNnUnpGZVQ0TGp5TW9LWHpEeXVJbGc?oc=5"
+          ],
+          "source_dates": [
+            "2026-12-15"
+          ]
+        }
+      ]
+    },
+    {
       "topic_key": "truelayer_claude_bank_data",
       "first_covered": "2026-12-14",
       "last_covered": "2026-12-14",
