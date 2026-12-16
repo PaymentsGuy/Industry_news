@@ -1,0 +1,42 @@
+{
+  "brief_date": "2026-12-16",
+  "brief_id": "industry-pulse-2026-12-16",
+  "cadence": "weekday_daily",
+  "canonical_body": "# ASA Industry News Pulse \u2014 2026-12-16\n\n**Reporting interval:** 2026-12-15T06:30:00-08:00 to 2026-12-16T06:30:00-08:00\n**Candidates classified:** 36\n**Material signals:** 0\n**Classification counts:** material=0; monitor=5; noise=26; duplicate=3; needs_validation=2\n\n## Top summary\n\nNo evidence-backed material signals in this interval. The sole material candidate repeats the Infinite\u2013Socure RiskOS integration covered on December 15, with no material new fact established.\n\n## Material signals\n\nNo evidence-backed material signals in this interval.\n\n## Candidate disposition\n\nThe Infinite\u2013Socure article reports the same RiskOS integration for stablecoin compliance and fraud prevention already covered under `infinite_socure_riskos_stablecoin`; the supplied headline-level evidence establishes no material update. It is excluded as a duplicate. [REF 1]\n\nThis material-to-duplicate transition leaves 0 material signals and increases duplicates from 2 to 3. The remaining classifications are unchanged: 5 monitor, 26 noise, and 2 needs_validation. The two needs-validation candidates remain unresolved; no supporting details were supplied for them.\n\n## References\n\n1. Socure (blog), \"Infinite Integrates Socure RiskOS to Automate Stablecoin Compliance and Fraud Prevention - FF News,\" 2026-12-16. https://news.google.com/rss/articles/CBMiswFBVV95cUxNNjMwVzMyOHVrVENWUVg3R3l2TzNFOEpKMlZfUHpsVWEwM3FxaXJfYlBJb2poTmhNTHVhQ3hLMGFjNG9uVEpsTlNaZWI3R2FoUlNuLU9BSk03TUxjckdEeU1LNWJDYjhxU1F0eWF3Y25SbjZueU42UGpoMzBleHE0V2FvVGJUTlFxME1FMkFya0hNTUxiOXdJUTd2VTJiNDVvOWM3QzhlVU03ZmFrelZDTzVpYw?oc=5 \u2014 *The integration applies Socure identity and risk capabilities to stablecoin payments, an adjacent signal for ASA Verify and Pay..*\n",
+  "classification_counts": {
+    "duplicate": 3,
+    "material": 0,
+    "monitor": 5,
+    "needs_validation": 2,
+    "noise": 26
+  },
+  "content_sha256": "b008151ba847b840f9e740d79ebcecc5e4ab9df81874f3d3191f06a63d219737",
+  "destinations": {
+    "repository": {
+      "commit_sha": null,
+      "status": "pending"
+    },
+    "slack": {
+      "attempt_count": 0,
+      "channel_id": "C0B1TPFSZKJ",
+      "client_msg_id": "f2faaf81-43f7-533f-a1d2-32e86d25964f",
+      "status": "pending",
+      "workspace_id": "T01TY2FGRT9"
+    },
+    "vault": {
+      "status": "pending"
+    }
+  },
+  "interval": {
+    "end": "2026-12-16T06:30:00-08:00",
+    "start": "2026-12-15T06:30:00-08:00"
+  },
+  "material_signal_count": 0,
+  "producer": "industry_news",
+  "signals": [],
+  "source_repository_path": "intel/2026-12-16/brief.md",
+  "status": "pending",
+  "transaction_id": "brief-delivery-0f1f54f6d6f52c1a170453eeed7f9c6d3ac54a1a38b032a922803f21c783df04",
+  "version": 2,
+  "workflow_run_id": "49822923263"
+}
