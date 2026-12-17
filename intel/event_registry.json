@@ -2,6 +2,28 @@
   "schema_version": 1,
   "topics": [
     {
+      "topic_key": "alkami_agentic_ai_leadership",
+      "first_covered": "2026-12-17",
+      "last_covered": "2026-12-17",
+      "entities": [
+        "Alkami",
+        "FF News"
+      ],
+      "roadmap_areas": [],
+      "events": [
+        {
+          "covered_on": "2026-12-17",
+          "summary": "Alkami reportedly appointed Nathaniel Harley president to lead agentic-AI transformation; headline-only evidence establishes no product scope, implementation timing, partner changes, or ASA roadmap impact.",
+          "source_urls": [
+            "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVFB6Nk1WTlVqSFBGbUNqSEplYm5XN3VMU2ZiZGlGaWFvcWZjSnMybU43WEduaWlKRVMycExrRWpXcE1vazFtQVpYSmNLSUdmY0ItZkNXVHVnYnRGem9IdEdlWFBMNDRzbGlWSzYzT0c1MHFBaGd2U0NsaWtkZ2N4YVJEODd0WUU3VmxHN3pRUlJwRHROakZhR2dpczlWMVp5VkFWNURVVWRJTlBMQkk5RWR0dw?oc=5"
+          ],
+          "source_dates": [
+            "2026-12-16"
+          ]
+        }
+      ]
+    },
+    {
       "topic_key": "plaid_perplexity_personal_cfo",
       "first_covered": "2026-12-15",
       "last_covered": "2026-12-15",

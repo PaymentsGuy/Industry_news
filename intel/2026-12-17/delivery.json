@@ -1,0 +1,51 @@
+{
+  "brief_date": "2026-12-17",
+  "brief_id": "industry-pulse-2026-12-17",
+  "cadence": "weekday_daily",
+  "canonical_body": "# ASA Industry News Pulse \u2014 2026-12-17\n\n**Reporting interval:** 2026-12-16T06:30:00-08:00 to 2026-12-17T06:30:00-08:00\n**Candidates classified:** 41\n**Material signals:** 1\n**Classification counts:** material=1; monitor=8; noise=28; duplicate=1; needs_validation=3\n\n## Top summary\n\nAlkami reportedly appointed Nathaniel Harley president with a stated agentic-AI transformation mandate. This is a channel-partner strategy signal, not evidence of a product launch or a change to ASA\u2019s roadmap. [REF 1]\n\n## Material signals\n\n### Alkami names president to lead agentic-AI transformation\n\nFF News headline coverage reports that Alkami appointed Nathaniel Harley president to spearhead an agentic-AI transformation. The supplied evidence is limited to an RSS headline; it does not establish implementation timing, product scope, or changes to partner arrangements. [REF 1]\n\nFor ASA, the leadership mandate warrants monitoring for potential strategic or product shifts at a channel partner. It does not yet establish a need for a roadmap change. [REF 1]\n\n## Candidate disposition\n\nRetained the sole material candidate as a new leadership event, distinct from previously covered Alkami developments. No material-to-duplicate transitions were made. Final disposition: 1 material, 8 monitor, 28 noise, 1 duplicate, and 3 needs_validation. The existing duplicate remains excluded; details of that exclusion and the three candidates awaiting validation were not supplied. No downstream action is created.\n\n## References\n\n1. Agentic AI in banking (blog), \"Alkami Appoints Nathaniel Harley as President to Spearhead Agentic AI Transformation - FF News,\" 2026-12-16. https://news.google.com/rss/articles/CBMiswFBVV95cUxPVFB6Nk1WTlVqSFBGbUNqSEplYm5XN3VMU2ZiZGlGaWFvcWZjSnMybU43WEduaWlKRVMycExrRWpXcE1vazFtQVpYSmNLSUdmY0ItZkNXVHVnYnRGem9IdEdlWFBMNDRzbGlWSzYzT0c1MHFBaGd2U0NsaWtkZ2N4YVJEODd0WUU3VmxHN3pRUlJwRHROakZhR2dpczlWMVp5VkFWNURVVWRJTlBMQkk5RWR0dw?oc=5 \u2014 *A leadership change tied to an AI transformation at a channel partner warrants monitoring for potential strategic or product shifts..*\n",
+  "classification_counts": {
+    "duplicate": 1,
+    "material": 1,
+    "monitor": 8,
+    "needs_validation": 3,
+    "noise": 28
+  },
+  "content_sha256": "8c53361fa70f0d875ce4c86ef395392632a864def5d106ce464086cedf94d65b",
+  "destinations": {
+    "repository": {
+      "commit_sha": null,
+      "status": "pending"
+    },
+    "slack": {
+      "attempt_count": 0,
+      "channel_id": "C0B1TPFSZKJ",
+      "client_msg_id": "ee3fbe98-0af3-5dcb-ad3e-8f3ebeca4ae1",
+      "status": "pending",
+      "workspace_id": "T01TY2FGRT9"
+    },
+    "vault": {
+      "status": "pending"
+    }
+  },
+  "interval": {
+    "end": "2026-12-17T06:30:00-08:00",
+    "start": "2026-12-16T06:30:00-08:00"
+  },
+  "material_signal_count": 1,
+  "producer": "industry_news",
+  "signals": [
+    {
+      "classification": "material",
+      "evidence_links": [
+        "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVFB6Nk1WTlVqSFBGbUNqSEplYm5XN3VMU2ZiZGlGaWFvcWZjSnMybU43WEduaWlKRVMycExrRWpXcE1vazFtQVpYSmNLSUdmY0ItZkNXVHVnYnRGem9IdEdlWFBMNDRzbGlWSzYzT0c1MHFBaGd2U0NsaWtkZ2N4YVJEODd0WUU3VmxHN3pRUlJwRHROakZhR2dpczlWMVp5VkFWNURVVWRJTlBMQkk5RWR0dw?oc=5"
+      ],
+      "signal_id": "signal-1bb8ebbc7a8206239c6f97b8",
+      "title": "Alkami names president to lead agentic-AI transformation"
+    }
+  ],
+  "source_repository_path": "intel/2026-12-17/brief.md",
+  "status": "pending",
+  "transaction_id": "brief-delivery-a34c8096cf0db0cacccd2e059f7aff201d22a45e8ff8119d798e19896bc29699",
+  "version": 2,
+  "workflow_run_id": "50076307134"
+}
