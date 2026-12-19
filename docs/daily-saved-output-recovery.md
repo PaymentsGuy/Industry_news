@@ -1,8 +1,24 @@
 # Daily saved-output recovery
 
-This manual, **publication-only** lane admits saved output for a terminal failed daily run. It does not retry generation, reset claims/reservations, run the weekly route, send Slack, write Vault, or refresh COS. Existing scheduler delivery-only, bridge and COS owners remain responsible after repository verification.
+This **publication-only** lane admits saved output for a terminal failed daily run. It supports the original operator-attested payload and the standing automatic checkpoint payload below. Publication itself does not retry generation, reset claims/reservations, run the weekly route, send Slack, write Vault, or refresh COS. Existing scheduler delivery-only, bridge and COS owners remain responsible after repository verification.
 
-## Evidence contract
+## Automatic checkpoint handoff
+
+The existing scheduler invokes `intel.local_model_worker recover` through the installed pinned worker binding. `automatic_recovery` authenticates original artifact/run/marker/raw/failure identity and the already-promoted code contract before calling `recover_checkpoint(..., extra=True)`. That owner can spend ONE separately reserved additional subscription extraction completion, with a separate 600-second deadline and unchanged original claims/request/deadline/output. It never adds paid API inference. See [standing automatic recovery](local-model-worker.md#standing-automatic-extraction-recovery-one-extra-subscription-completion) for admission and invocation.
+
+The same four top-level input keys are used. Automatic provenance has kind `automatic_checkpoint_recovery` and adds a strict `receipt` proof derived from the actual fsynced local receipt, sealed checkpoint manifest, original authenticated artifact IDs/digests/file hashes, pinned seven-file source inventory, completed output and native request/response hashes. No raw prompts/provider text or invented human attestation is added. `receipt_sha256` covers that exact proof. Both local preparation and this Actions owner independently validate original/output bindings; Actions verifies worker source revision ancestry and all seven source byte hashes before publication.
+
+The trust boundary remains the existing local native-worker plus authenticated repository workflow-dispatch authority; this is not an independent provider-signed certificate. A self-consistent arbitrary JSON summary alone is not proof that a provider executed. The automatic builder must run from committed reviewed bytes, and its recorded private execution evidence must be retained.
+
+One publication POST is fsynced into `state/recoveries/RUN_ID.json` before sending. Deterministic title `Daily saved-output recovery checkpoint-RUN-HASH` permits run reconciliation and exact package/manifest readback without repeating an accepted/uncertain POST or inference. Root original failed receipts are preserved; the immutable manifest explicitly records automatic rather than operator-attested authority. Full delivery still requires existing Slack/Vault/COS verification.
+
+## Recovery publication reconciliation (H1/M2)
+
+A package appearing on main is not itself publication completion. On every package-present scheduler tick, the existing native gateway authenticates its actual workflow run and recovery manifest, derives the original failed source identity, and reconciles the SAME durable worker publication receipt. This applies to CLI-initiated recovery and absent/pre-upgrade scheduler state; an old `recovery_publication_verified` flag cannot bypass it. `recovery_published` now returns an exact source/publication/manifest/immutable-package binding; the scheduler compares that binding against its own package/manifest snapshot before any delivery, Vault or COS work.
+
+The readback rebuilds expected output using the actual publication-time registry and wire-decoded result through the existing materialization/delivery owners. It compares the entire immutable package and manifest, validates the real producer/repository receipt and deterministic receipt ID through `delivery.validate_repository_receipt`, checks the actual artifact commit and its publication-head parent, and compares every evidence lock against both that commit and authenticated main bytes. Root original marker/failure bytes remain locked too. Mutable downstream delivery progress is not rewritten. The reviewed source inventory includes `intel/delivery.py` and `intel/local_scheduler.py` (seven files total). Skeletal packages/status strings, missing/mismatched receipts, pending/failed/ambiguous publication runs or changed immutable evidence cannot satisfy this gate.
+
+## Legacy operator-attested evidence contract
 
 One Actions string input, `recovery`, contains JSON with exactly:
 

@@ -8,6 +8,7 @@ import hashlib
 import hmac
 import json
 import os
+import plistlib
 import re
 import subprocess
 import tempfile
@@ -67,6 +68,14 @@ def validate_package(package, day):
     )
 
 
+def recovery_package_binding(package):
+    """Immutable package/producer identity; destination delivery progress stays mutable."""
+    value={k:v for k,v in package.items() if k not in {'status','destinations'}}
+    value['destinations']={'repository':package['destinations']['repository'],
+        'slack':{k:package['destinations']['slack'][k] for k in ('workspace_id','channel_id','client_msg_id')}}
+    return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+
 class Engine:
     def __init__(self, state_root, gateway, *, clock=lambda: datetime.now(timezone.utc)):
         self.root = Path(state_root)
@@ -94,6 +103,9 @@ class Engine:
                     valid = False
                 if not valid or not state.get(prefix + "dispatch_attempts") or state.get(prefix + "dispatch_outcome") not in {"accepted", "rejected", "ambiguous"}:
                     raise ValueError("invalid dispatch reservation")
+        if ('recovery_source_run_id' in state and not re.fullmatch(r'[1-9][0-9]*',str(state['recovery_source_run_id']))) or (
+                'recovery_publication_verified' in state and type(state['recovery_publication_verified']) is not bool):
+            raise ValueError('invalid automatic recovery state')
         return state
 
     def inspect(self):
@@ -214,6 +226,30 @@ class Engine:
         state.pop('source_failure_message', None)
         package = self.gateway.package(day)
         if package is not None:
+            discover=getattr(self.gateway,'recovery_source',None)
+            recovery=discover(day,package) if callable(discover) else None
+            if callable(discover) and recovery is None:
+                # Authenticated ordinary publication supersedes stale initiator-local hints.
+                for key in ('recovery_source_run_id','recovery_publication_verified','recovery_publication_identity'):
+                    state.pop(key,None)
+            if recovery is not None or state.get('recovery_source_run_id'):
+                # Initiator-local booleans are never publication authority. A CLI
+                # recovery can predate/omit scheduler state, so discover from the
+                # authenticated package/run/manifest and reconcile the SAME receipt.
+                if recovery is None:
+                    raise ValueError('recovery package identity must be authenticated')
+                state['recovery_source_run_id']=recovery['source_run_id']
+                status = self.gateway.recover_failed(day, recovery['source_run_id'])
+                if status.get('stage') != 'recovery_published':
+                    state.pop('recovery_publication_verified',None)
+                    save(status['stage'], status.get('reason'))
+                    return
+                expected={**recovery,'package_identity_sha256':recovery_package_binding(package)}
+                if status.get('publication_identity') != expected:
+                    raise ValueError('reconciled publication does not bind the current package/manifest')
+                state['recovery_publication_identity']=expected
+                state['recovery_publication_verified'] = True
+                save('recovery_publication_verified')
             if not validate_package(package, day):
                 run_id = str(package.get('workflow_run_id') or '')
                 message = self._failure_message(day, run_id)
@@ -272,6 +308,14 @@ class Engine:
                 state.pop('alert_sent_at', None)
                 state.pop('recovery_sent_at', None)
             state['failed_run_id'] = run_id
+            recover = getattr(self.gateway, 'recover_failed', None)
+            if callable(recover) and run.get('conclusion') in {'failure','timed_out','cancelled'}:
+                state['recovery_source_run_id'] = run_id
+                state.pop('recovery_publication_verified', None)
+                save('automatic_recovery_reconcile')
+                status = recover(day, run_id)
+                save(status['stage'], status.get('reason'))
+                return
             error = self._failure_message(day, run_id) or f"completed daily workflow has no package; detailed cause unavailable. View failed run: {RUN_ROOT}{run_id}; no automatic paid rerun"
             save("human_recovery", error)
             return
@@ -342,15 +386,77 @@ class Engine:
 
 
 class NativeGateway:
-    """Read-only repository/Vault adapter; only dispatch, alerts and scoped COS POST write."""
+    """Read-only repo/Vault adapter; delegates recovery to the installed native worker."""
     REPO = "PaymentsGuy/Industry_news"
     GH: str = "/opt/homebrew/bin/gh"
 
-    def __init__(self, repo_root, vault_root, *, run=subprocess.run):
+    def __init__(self, repo_root, vault_root, *, run=subprocess.run, worker_plist=None):
         self.repo_root = Path(repo_root)
         self.vault_root = Path(vault_root)
         self.run = run
+        self.worker_plist = Path(worker_plist or Path.home()/'Library/LaunchAgents/com.asa.industry-news.model-worker.plist')
         self.cos_url = "http://127.0.0.1:4173"
+
+    def recovery_source(self, day, package):
+        """Discover CLI/pre-upgrade recoveries from authenticated run and manifest reads."""
+        publication_id=str(package.get('workflow_run_id',''))
+        if not re.fullmatch(r'[1-9][0-9]*',publication_id):
+            raise ValueError('package publication run identity missing')
+        actual=self._api(f'repos/{self.REPO}/actions/runs/{publication_id}')
+        if (actual.get('repository',{}).get('full_name') != self.REPO or str(actual.get('id')) != publication_id
+                or actual.get('head_branch') != 'main' or actual.get('event') != 'workflow_dispatch'):
+            raise ValueError('package publication run is not authenticated')
+        manifest=self._contents(day,'recovery/manifest.json')
+        if manifest is None:
+            if actual.get('path') != '.github/workflows/daily-intel.yml':
+                raise ValueError('recovery package lacks authenticated manifest')
+            return None
+        if (actual.get('path') != '.github/workflows/recover-daily-saved-output.yml'
+                or manifest.get('publication_run') != {k:actual.get(k) for k in ('id','run_attempt','head_sha','path')}):
+            raise ValueError('manifest/publication identity conflict')
+        source=manifest.get('source_run',{});source_id=str(source.get('id',''))
+        if not re.fullmatch(r'[1-9][0-9]*',source_id): raise ValueError('manifest source identity missing')
+        original=self._api(f'repos/{self.REPO}/actions/runs/{source_id}')
+        if (source != {k:original.get(k) for k in ('id','run_attempt','head_sha','path')}
+                or original.get('repository',{}).get('full_name') != self.REPO
+                or original.get('path') != '.github/workflows/daily-intel.yml'
+                or original.get('head_branch') != 'main' or original.get('event') != 'workflow_dispatch'
+                or original.get('status') != 'completed' or original.get('conclusion') not in {'failure','timed_out','cancelled'}):
+            raise ValueError('manifest/original source identity conflict')
+        digest=hashlib.sha256(json.dumps(manifest,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+        return dict(source_run_id=source_id,publication_run_id=publication_id,manifest_sha256=digest)
+
+    def recover_failed(self, day, run_id):
+        # Reuse the installed pinned worker/interpreter/OAuth home; never route inference
+        # through the scheduler Python, create another executor, or use launchctl.
+        if not re.fullmatch(r'[1-9][0-9]*',str(run_id)) or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}',day):
+            raise ValueError('invalid automatic recovery identity')
+        try:
+            config = plistlib.loads(self.worker_plist.read_bytes())
+            args = config['ProgramArguments']; settings = config['EnvironmentVariables']
+            script = Path(args[1])
+            if (config['Label'] != 'com.asa.industry-news.model-worker' or len(args) != 2 or args[0] != '/bin/sh'
+                    or not script.is_absolute() or script.name != 'run_local_model_worker' or script.parent.name != 'scripts'
+                    or not script.is_file() or any(not isinstance(settings.get(k),str) or not Path(settings[k]).is_absolute()
+                        for k in ('PULSE_PYTHON','PULSE_HERMES_HOME','PULSE_WORKER_STATE'))):
+                raise ValueError('invalid installed worker binding')
+            env = dict(os.environ, **settings)
+            env.pop('PYTHONPATH',None)
+            env['PATH'] = '/opt/homebrew/bin:/usr/local/bin:' + str(Path.home()/'.local/bin') + ':/usr/bin:/bin'
+            env['TMPDIR'] = str(Path(settings['PULSE_WORKER_STATE'])/'tmp')
+            env['PYTHONDONTWRITEBYTECODE'] = '1'
+            result = self.run([settings['PULSE_PYTHON'],'-m','intel.local_model_worker','recover',
+                '--state',settings['PULSE_WORKER_STATE'],'--run-id',str(run_id),'--report-date',day],
+                cwd=str(script.parent.parent),env=env,capture_output=True,text=True,timeout=900,check=False)
+            value = json.loads(result.stdout)
+            if (not isinstance(value,dict) or set(value) - {'stage','reason','run_id','publication_identity'}
+                    or (result.returncode != 0 and value.get('stage') != 'human_recovery') or value.get('stage') not in
+                    {'recovery_publication_wait','recovery_publication_unknown','recovery_published','human_recovery'}):
+                raise ValueError('invalid worker recovery response')
+            return value
+        except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, subprocess.TimeoutExpired):
+            # A lost child/POST outcome must reconcile on the SAME durable receipt next poll.
+            return dict(stage='human_recovery',reason='automatic checkpoint recovery not verified; preserve original evidence and recovery reservations')
 
     def _command(self, args):
         try:

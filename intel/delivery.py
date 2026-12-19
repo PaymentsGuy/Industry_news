@@ -161,6 +161,35 @@ def create_package(
     return payload
 
 
+def _repository_receipt(package, commit_sha, brief_rel, package_rel):
+    receipt = dict(repository_commit=commit_sha,brief_path=brief_rel,package_path=package_rel,
+        workflow_run_id=package.get('workflow_run_id'),transaction_id=package['transaction_id'],
+        content_sha256=package['content_sha256'])
+    receipt['receipt_id'] = _stable_id(commit_sha,brief_rel,package_rel,
+        str(receipt['workflow_run_id'] or ''),receipt['transaction_id'],receipt['content_sha256'],prefix='producer-receipt')
+    return receipt
+
+
+def validate_repository_receipt(package, package_path, read_commit):
+    """Read-only counterpart of mark_repository, using authenticated commit reads."""
+    receipt = package.get('producer_receipt')
+    if not isinstance(receipt,dict): raise ValueError('commit-pinned producer receipt is required')
+    commit = receipt.get('repository_commit')
+    brief_path = package.get('source_repository_path')
+    if (not isinstance(commit,str) or not re.fullmatch('[0-9a-f]{40}',commit)
+            or not isinstance(brief_path,str) or Path(brief_path).is_absolute() or '..' in Path(brief_path).parts
+            or receipt != _repository_receipt(package,commit,brief_path,package_path)
+            or package.get('destinations',{}).get('repository') != dict(status='verified',commit_sha=commit)):
+        raise ValueError('producer/repository receipt identity mismatch')
+    brief = canonical_body(read_commit(commit,brief_path).decode('utf-8'))
+    committed_package = json.loads(read_commit(commit,package_path))
+    if (brief != package['canonical_body'] or sha256_text(brief) != package['content_sha256']
+            or committed_package.get('transaction_id') != package['transaction_id']
+            or committed_package.get('content_sha256') != package['content_sha256']):
+        raise ValueError('repository commit readback mismatch')
+    return committed_package
+
+
 def mark_repository(package_file: Path, commit_sha: str, *, repo_root: Path) -> dict[str, Any]:
     package = _read(package_file)
     repo_root = Path(repo_root).resolve()
@@ -185,23 +214,7 @@ def mark_repository(package_file: Path, commit_sha: str, *, repo_root: Path) -> 
     brief_path = Path(package["source_repository_path"])
     brief_rel = str(brief_path.resolve().relative_to(repo_root)) if brief_path.is_absolute() else str(brief_path)
     package_rel = str(Path(package_file).resolve().relative_to(repo_root))
-    producer_receipt = {
-        "repository_commit": commit_sha,
-        "brief_path": brief_rel,
-        "package_path": package_rel,
-        "workflow_run_id": package.get("workflow_run_id"),
-        "transaction_id": package["transaction_id"],
-        "content_sha256": package["content_sha256"],
-    }
-    producer_receipt["receipt_id"] = _stable_id(
-        producer_receipt["repository_commit"],
-        producer_receipt["brief_path"],
-        producer_receipt["package_path"],
-        str(producer_receipt["workflow_run_id"] or ""),
-        producer_receipt["transaction_id"],
-        producer_receipt["content_sha256"],
-        prefix="producer-receipt",
-    )
+    producer_receipt = _repository_receipt(package,commit_sha,brief_rel,package_rel)
     existing_receipt = package.get("producer_receipt")
     if existing_receipt and existing_receipt != producer_receipt:
         raise ValueError("existing producer receipt has a different immutable identity")

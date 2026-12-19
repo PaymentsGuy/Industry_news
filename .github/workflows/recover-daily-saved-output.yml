@@ -1,5 +1,5 @@
 name: Recover daily saved output
-run-name: Daily saved-output recovery ${{ github.run_id }}
+run-name: Daily saved-output recovery ${{ fromJSON(inputs.recovery).provenance.receipt_id || github.run_id }}
 
 on:
   workflow_dispatch:

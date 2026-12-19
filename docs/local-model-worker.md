@@ -187,7 +187,11 @@ Deploy `intel/failure_status.py` with the worker and GitHub source. Installed CO
 already accepts these stages and the exact legacy13 wire shape; frozen-adapter
 and installed-schema fixtures pass without a coordinated COS release.
 
-### Explicit local checkpoint recovery — not automatic retry
+### Original-bound explicit local checkpoint recovery
+
+The default helper below retains its original two-attempt/deadline contract.
+The separately authorized automatic extra allowance is described in the next
+section; it does not rewrite or relax this historical contract.
 
 `recover_checkpoint(req, observed_run, state, complete=hermes_completion)` only
 prepares a revalidated result for the existing
@@ -241,6 +245,72 @@ request hashes, publication-run identity and immutable publication. No local
 checkpoint or successful helper return alone authorizes publication, Slack,
 Vault, COS refresh or a new model run. The December 4 pre-repair output was
 already lost; this repair cannot reconstruct missing historical model evidence.
+
+### Standing automatic extraction recovery (one extra subscription completion)
+
+Under the standing December 18 policy, the existing scheduler calls the installed
+worker on a terminal failed daily run without a package. It reads the existing
+`com.asa.industry-news.model-worker.plist` for the pinned release, interpreter,
+OAuth home and state directory; it does not create another executor, scheduler,
+profile, service or provider route. The CLI entrypoint is:
+
+```sh
+# RELEASE OWNER ONLY, after combined review/promotion and managed installation.
+# Run from that reviewed pinned worker release with the existing worker environment.
+"$PULSE_PYTHON" -m intel.local_model_worker recover \
+  --state "$PULSE_WORKER_STATE" --run-id 50315920348 --report-date 2026-12-18
+```
+
+This command authenticates original Actions run/artifact identities and ZIP
+hashes, exact unchanged request/raw/dispatch marker/failure receipt, local sealed
+checkpoint and source-bound earlier stages BEFORE inference. It also verifies
+that the seven reviewed worker/transport/validator/publication/workflow source
+files are already installed on remote main. Dirty candidate bytes cannot infer.
+
+`recover_checkpoint(..., extra=True)` uses the same exclusive/fsynced
+`recoveries/RUN_ID.json` receipt and an adjacent advisory lock. A separate policy
+record sets a 600-second recovery deadline and at most ONE new extraction
+completion, even if the original deadline expired and both original completed
+outputs are invalid. Valid completed originals are replayed without a new call.
+All inference remains the unchanged native `openai-codex` subscription route,
+with empty tools. This path does not dispatch paid API inference or allocate a
+separate dollar allowance; the USD1/day additional paid ceiling is shared and
+owned outside this subscription-only path.
+
+The explicit material-only URL/date table and strict native validator apply to
+both ordinary extraction and recovery. The extra call has no corrective second
+call. Its consumed allowance, exact request and deadline are durable before
+provider dispatch. Failure, transport uncertainty, a missing response, legacy
+unknown/corrupt receipt, orphaned evidence or concurrent ownership cannot create
+another call. A saved completed extra response can reconcile an interrupted
+result commit after expiry without inference. Original request/hash/deadline,
+claims and rejected responses are never changed. Never delete receipts or
+change the original deadline to unblock recovery.
+
+The coordinator then derives `automatic_checkpoint_recovery` provenance from the
+actual receipt, sealed checkpoint, validated output, pinned source hashes and
+authenticated original artifacts—not a human attestation. This is the existing
+trusted local-worker/authenticated workflow-dispatch boundary, not an independent
+provider-signed execution certificate. The publication workflow independently
+re-downloads the original artifacts, revalidates every binding, verifies the
+worker revision in its own history and checks all seven code hashes.
+
+Only the existing `recover-daily-saved-output.yml` owner writes canonical output.
+Its POST reservation is fsynced into the same local receipt before dispatch; a
+lost/accepted POST is reconciled by deterministic run title, never repeated.
+The coordinator reads back the exact completed publication run and canonical
+package/manifest identity before recording `recovery_published`. That is NOT
+full delivery: the existing scheduler's delivery-only route, Vault bridge and
+COS identity checks remain the completion gate. Repeating the same CLI reconciles
+these receipts; it cannot grant a new inference allowance. A publication failure
+retains the consumed inference and does not regenerate.
+
+Promote the worker, scheduler and publication verifier/workflow together. Reuse
+the existing venv, subscription home, state and launch agents; never point the
+worker at a dirty worktree. Managed service activation is release-owner work.
+A host guard blocking launchctl maintenance must not be bypassed. No actual
+extra inference, workflow dispatch or managed activation was performed by the
+implementation tests.
 
 ### Coordinated activation delta (release owner; not executed by implementer)
 
