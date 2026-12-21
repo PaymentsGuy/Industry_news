@@ -1,0 +1,59 @@
+{
+  "brief_date": "2026-12-21",
+  "brief_id": "industry-pulse-2026-12-21",
+  "cadence": "weekday_daily",
+  "canonical_body": "# ASA Industry News Pulse \u2014 2026-12-21\n\n**Reporting interval:** 2026-12-18T06:30:00-08:00 to 2026-12-21T06:30:00-08:00\n**Candidates classified:** 14\n**Material signals:** 2\n**Classification counts:** material=2; monitor=5; noise=5; duplicate=0; needs_validation=2\n\n## Top summary\n\nTwo signals: Plaid-collaborative research reports that manual reviews and investigations consume nearly one-third of fraud teams\u2019 working time; Alkami reports a credit-union platform go-live with digital banking enrollment up 18% in early results. These inform ASA\u2019s fraud-workflow and financial-institution distribution assessments, but establish no immediate roadmap decision. [REF 1][REF 2]\n\n## Material signals\n\n### Plaid research quantifies manual fraud workload\n\nA PYMNTS Intelligence\u2013Plaid collaboration reports that fraud and risk teams spend nearly one-third of their working time manually reviewing transactions, investigating cases, and handling exceptions automated systems cannot resolve. [REF 1]\n\nFor ASA Verify and cross-platform workflow design, the finding identifies operational burden worth considering\u2014not evidence of a new Plaid product or a demonstrated automation outcome. The supplied excerpt does not establish how much of that workload ASA could address. [REF 1]\n\n### Alkami credit-union go-live reports enrollment growth\n\nAlkami announced that Educational Systems Federal Credit Union went live on its Digital Sales & Service Platform, expanding an existing relationship. Alkami reports an 18% increase in digital banking enrollment in early results since launch. [REF 2]\n\nThis provides a deployment and adoption reference relevant to ASA\u2019s financial-institution distribution strategy. The supplied excerpt does not establish the enrollment baseline, measurement period, or commercial outcomes, so the reported increase should not be treated as a comparable performance benchmark. [REF 2]\n\n## Candidate disposition\n\nBoth supplied material candidates are retained as distinct new events. Neither repeats an underlying event in the recent ledger or durable registry; no duplicate exclusions were made.\n\nFinal disposition: 2 material, 5 monitor, 5 noise, 0 duplicate, and 2 needs-validation candidates, totaling 14. The two needs-validation candidates remain unresolved; their identities and validation blockers were not supplied. No downstream actions are created.\n\n## References\n\n1. PYMNTS, \"Businesses Spot Fraud Faster but Still Pay for Manual Investigations,\" 2026-12-21. https://www.pymnts.com/cybersecurity/risk-management/2026/businesses-spot-fraud-faster-but-still-pay-for-manual-investigations/ \u2014 *The reported operational burden is relevant to ASA's fraud and verification capabilities, though the excerpt does not establish a new product or decision..*\n2. Alkami (blog), \"Educational Systems Federal Credit Union Goes Live on Alkami\u2019s Digital Sales & Service Platform,\" 2026-12-18. https://www.alkami.com/news/educational-systems-federal-credit-union-goes-live-on-alkamis-digital-sales-service-platform/ \u2014 *The deployment and early engagement result provide a channel-platform adoption signal relevant to ASA\u2019s financial-institution distribution strategy..*\n",
+  "classification_counts": {
+    "duplicate": 0,
+    "material": 2,
+    "monitor": 5,
+    "needs_validation": 2,
+    "noise": 5
+  },
+  "content_sha256": "3174d2fa53c4f89692d167daadf0660bfc6858e2be312216981fd5dbd8b635be",
+  "destinations": {
+    "repository": {
+      "commit_sha": null,
+      "status": "pending"
+    },
+    "slack": {
+      "attempt_count": 0,
+      "channel_id": "C0B1TPFSZKJ",
+      "client_msg_id": "094d593c-896c-5aa3-9ff0-6e04bfeed3ac",
+      "status": "pending",
+      "workspace_id": "T01TY2FGRT9"
+    },
+    "vault": {
+      "status": "pending"
+    }
+  },
+  "interval": {
+    "end": "2026-12-21T06:30:00-08:00",
+    "start": "2026-12-18T06:30:00-08:00"
+  },
+  "material_signal_count": 2,
+  "producer": "industry_news",
+  "signals": [
+    {
+      "classification": "material",
+      "evidence_links": [
+        "https://www.pymnts.com/cybersecurity/risk-management/2026/businesses-spot-fraud-faster-but-still-pay-for-manual-investigations/"
+      ],
+      "signal_id": "signal-8792bfc7e4c2809a5df96e78",
+      "title": "Plaid research quantifies manual fraud workload"
+    },
+    {
+      "classification": "material",
+      "evidence_links": [
+        "https://www.alkami.com/news/educational-systems-federal-credit-union-goes-live-on-alkamis-digital-sales-service-platform/"
+      ],
+      "signal_id": "signal-c60a87dbbb3d566196a92c07",
+      "title": "Alkami credit-union go-live reports enrollment growth"
+    }
+  ],
+  "source_repository_path": "intel/2026-12-21/brief.md",
+  "status": "pending",
+  "transaction_id": "brief-delivery-4770b9c95a07f523f4594bc03522846a96eecca0e200589d8549d7cf6891d02c",
+  "version": 2,
+  "workflow_run_id": "50822728351"
+}
