@@ -2,6 +2,51 @@
   "schema_version": 1,
   "topics": [
     {
+      "topic_key": "fincen_whistleblower_awards",
+      "first_covered": "2026-12-22",
+      "last_covered": "2026-12-22",
+      "entities": [
+        "FinCEN",
+        "Law.com"
+      ],
+      "roadmap_areas": [],
+      "events": [
+        {
+          "covered_on": "2026-12-22",
+          "summary": "Law.com reports potential 30% FinCEN awards for AML and sanctions whistleblowers; headline-only evidence establishes no eligibility details, effective timing, or ASA workflow changes.",
+          "source_urls": [
+            "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMjNZWlppelZxX0ZfSWcyZFk1NVltMHVfa1F2djhxN0RuNVpVT2JqSms5ZVlGS09YTlNwc04yUF9vN2J6NzZtNF84ZkNUOWdxaDBJM1AydDM5VmIzV2xqcHBSRmhjcnlzU0lkdXpWZXVLY3MzcUQ0M1hDUHdHRXJSaS1QVG1CTXVzOVJucWZpZmY1eWNnNkNIN0pGQVRmbkNiMW5GMjlOUzFHNnNGcVhrNW9jUW0xdw?oc=5"
+          ],
+          "source_dates": [
+            "2026-12-21"
+          ]
+        }
+      ]
+    },
+    {
+      "topic_key": "cfpb_brian_johnson_confirmation",
+      "first_covered": "2026-12-22",
+      "last_covered": "2026-12-22",
+      "entities": [
+        "Banking Dive",
+        "CFPB",
+        "United States Senate"
+      ],
+      "roadmap_areas": [],
+      "events": [
+        {
+          "covered_on": "2026-12-22",
+          "summary": "The Senate confirmed Brian Johnson as CFPB director; staffing and open-banking rule finalization remain unresolved, with no new provisions or compliance deadline established.",
+          "source_urls": [
+            "https://www.bankingdive.com/news/cfpb-seante-confirm-brian-johnson-trump-vought-staff-cuts-open-banking-sec-cftc-democrats/886434/"
+          ],
+          "source_dates": [
+            "2026-12-21"
+          ]
+        }
+      ]
+    },
+    {
       "topic_key": "plaid_manual_fraud_workload",
       "first_covered": "2026-12-21",
       "last_covered": "2026-12-21",

@@ -1,0 +1,59 @@
+{
+  "brief_date": "2026-12-22",
+  "brief_id": "industry-pulse-2026-12-22",
+  "cadence": "weekday_daily",
+  "canonical_body": "# ASA Industry News Pulse \u2014 2026-12-22\n\n**Reporting interval:** 2026-12-21T06:30:00-08:00 to 2026-12-22T06:30:00-08:00\n**Candidates classified:** 27\n**Material signals:** 2\n**Classification counts:** material=2; monitor=10; noise=12; duplicate=1; needs_validation=2\n\n## Top summary\n\nTwo material developments: Banking Dive reports Senate confirmation of Brian Johnson as CFPB director, with open-banking policy still unresolved; Law.com reports potential FinCEN whistleblower payouts of 30% for AML and sanctions tips. Neither supplied report establishes a new ASA product requirement or compliance deadline. [REF 3][REF 1]\n\n## Material signals\n\n### FinCEN whistleblower awards could reach 30%\n\nLaw.com reports that FinCEN has opened the door to 30% payouts for AML and sanctions whistleblowers. The supplied evidence is headline-only and does not establish eligibility, award-calculation details, or effective timing. [REF 1]\n\nFor ASA, this is a compliance-context signal for the financial institutions it serves, rather than an established product requirement; the supplied coverage identifies no specific ASA workflow change. [REF 1]\n\n### Senate confirms Brian Johnson as CFPB director\n\nBanking Dive reports that the Senate confirmed Brian Johnson as CFPB director. Its accompanying excerpt identifies staffing levels and possible finalization of an open-banking rule as matters facing the incoming director\u2014not announced decisions. [REF 3]\n\nThe leadership change is relevant to ASA\u2019s regulatory and data-access assumptions, but the supplied evidence establishes no new open-banking provisions, finalization date, or compliance deadline. [REF 3]\n\n## Candidate disposition\n\nOf the three supplied material candidates, two remain distinct material representatives and one is excluded as historical duplicate coverage. The JD Supra marijuana-banking guidance article adds no demonstrated material fact beyond the FinCEN cannabis/SAR guidance event covered on December 14; it maps to `fincen_cannabis_sar_guidance`. Its newer publication date does not establish a new regulatory event. [REF 2]\n\nFinal disposition: 2 material, 10 monitor, 12 noise, 1 duplicate, and 2 needs_validation, totaling 27 candidates. The two needs-validation candidates remain unresolved; their identities and validation blockers were not supplied. No downstream actions are created.\n\n## References\n\n1. FinCEN (newsroom), \"FinCEN Opens Door to 30% Payouts for AML, Sanctions Whistleblowers - Law.com,\" 2026-12-21. https://news.google.com/rss/articles/CBMitgFBVV95cUxQMjNZWlppelZxX0ZfSWcyZFk1NVltMHVfa1F2djhxN0RuNVpVT2JqSms5ZVlGS09YTlNwc04yUF9vN2J6NzZtNF84ZkNUOWdxaDBJM1AydDM5VmIzV2xqcHBSRmhjcnlzU0lkdXpWZXVLY3MzcUQ0M1hDUHdHRXJSaS1QVG1CTXVzOVJucWZpZmY1eWNnNkNIN0pGQVRmbkNiMW5GMjlOUzFHNnNGcVhrNW9jUW0xdw?oc=5 \u2014 *The change may affect compliance and reporting dynamics among financial institutions that ASA serves..*\n2. FinCEN (newsroom), \"FinCEN Issues Marijuana-Related Business Guidance and Enforcement Policy for Bank Secrecy Act Compliance - JD Supra,\" 2026-12-21. https://news.google.com/rss/articles/CBMif0FVX3lxTFByRXBrbGtJUUNIMndIczhUbHZ1aTdjM2lJVmNoczRsNGNMRmladXVjX3JoN0Z2SGVPTGZTb3doMHMzc2JWQ09raHRaQXZ3MXJhLUp1aFhmcUthT2dHWmZLajFmbGZJOHhnUTNVdlA0R1NjWXBtcTZ1dlR5UDBnYUE?oc=5 \u2014 *Updated BSA guidance is relevant to financial-institution compliance, though no specific ASA product impact is stated..*\n3. Banking Dive, \"Senate confirms next CFPB director,\" 2026-12-21. https://www.bankingdive.com/news/cfpb-seante-confirm-brian-johnson-trump-vought-staff-cuts-open-banking-sec-cftc-democrats/886434/ \u2014 *Leadership and possible open-banking rulemaking changes could affect the platform's regulatory and data-access assumptions..*\n",
+  "classification_counts": {
+    "duplicate": 1,
+    "material": 2,
+    "monitor": 10,
+    "needs_validation": 2,
+    "noise": 12
+  },
+  "content_sha256": "cb90e0e5f0e78ce931f87cd429d7acd60f187fe20119bcd6374fb59f561422a2",
+  "destinations": {
+    "repository": {
+      "commit_sha": null,
+      "status": "pending"
+    },
+    "slack": {
+      "attempt_count": 0,
+      "channel_id": "C0B1TPFSZKJ",
+      "client_msg_id": "43b4902b-30b6-5400-ac93-57b67c0b62a3",
+      "status": "pending",
+      "workspace_id": "T01TY2FGRT9"
+    },
+    "vault": {
+      "status": "pending"
+    }
+  },
+  "interval": {
+    "end": "2026-12-22T06:30:00-08:00",
+    "start": "2026-12-21T06:30:00-08:00"
+  },
+  "material_signal_count": 2,
+  "producer": "industry_news",
+  "signals": [
+    {
+      "classification": "material",
+      "evidence_links": [
+        "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMjNZWlppelZxX0ZfSWcyZFk1NVltMHVfa1F2djhxN0RuNVpVT2JqSms5ZVlGS09YTlNwc04yUF9vN2J6NzZtNF84ZkNUOWdxaDBJM1AydDM5VmIzV2xqcHBSRmhjcnlzU0lkdXpWZXVLY3MzcUQ0M1hDUHdHRXJSaS1QVG1CTXVzOVJucWZpZmY1eWNnNkNIN0pGQVRmbkNiMW5GMjlOUzFHNnNGcVhrNW9jUW0xdw?oc=5"
+      ],
+      "signal_id": "signal-e4ba0392c0d521c0af26ce8c",
+      "title": "FinCEN whistleblower awards could reach 30%"
+    },
+    {
+      "classification": "material",
+      "evidence_links": [
+        "https://www.bankingdive.com/news/cfpb-seante-confirm-brian-johnson-trump-vought-staff-cuts-open-banking-sec-cftc-democrats/886434/"
+      ],
+      "signal_id": "signal-df1eebb51be240377e98f797",
+      "title": "Senate confirms Brian Johnson as CFPB director"
+    }
+  ],
+  "source_repository_path": "intel/2026-12-22/brief.md",
+  "status": "pending",
+  "transaction_id": "brief-delivery-028c6d4c6d891d1e6dbd26c38e9c1b72e7103366c7877909898ec79cda328cdc",
+  "version": 2,
+  "workflow_run_id": "51082806657"
+}
