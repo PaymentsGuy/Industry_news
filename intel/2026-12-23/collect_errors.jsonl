@@ -1,0 +1,8 @@
+{"source": "FIS (blog)", "url": "https://news.google.com/rss/search?q=%22FIS%22+%22Code+Connect%22+OR+%22D1%22+core+banking&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Lumin Digital (blog)", "url": "https://news.google.com/rss/search?q=%22Lumin+Digital%22&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Socure (blog)", "url": "https://news.google.com/rss/search?q=%22Socure%22+identity+OR+fraud&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "OCC (newsroom)", "url": "https://news.google.com/rss/search?q=%22OCC%22+OR+%22Office+of+the+Comptroller%22+bank+fintech&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Fraud trends (deepfakes, social engineering) (blog)", "url": "https://news.google.com/rss/search?q=deepfake+OR+%22synthetic+identity%22+banking+fraud&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Bank Automation News", "url": "https://bankautomationnews.com/feed/", "error": "parse failure: <unknown>:15:4: mismatched tag"}
+{"source": "Fintech Business Weekly (Mikula)", "url": "https://fintechbusinessweekly.substack.com/feed", "error": "parse failure: <unknown>:2:1326: not well-formed (invalid token)"}
+{"source": "Fintech Takes (Alex Johnson)", "url": "https://fintechtakes.substack.com/feed", "error": "parse failure: <unknown>:2:1326: not well-formed (invalid token)"}

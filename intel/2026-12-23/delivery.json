@@ -1,0 +1,42 @@
+{
+  "brief_date": "2026-12-23",
+  "brief_id": "industry-pulse-2026-12-23",
+  "cadence": "weekday_daily",
+  "canonical_body": "# ASA Industry News Pulse \u2014 2026-12-23\n\n**Reporting interval:** 2026-12-22T06:30:00-08:00 to 2026-12-23T06:30:00-08:00\n**Candidates classified:** 23\n**Material signals:** 0\n**Classification counts:** material=0; monitor=10; noise=11; duplicate=1; needs_validation=1\n\n## Top summary\n\nNo evidence-backed material signals in this interval. The sole material candidate revisits FinCEN\u2019s previously covered cannabis-banking guidance replacement; the supplied headline does not establish a subsequent policy change.\n\n## Material signals\n\nNo evidence-backed material signals in this interval.\n\n## Candidate disposition\n\nOf 23 candidates, none remain material: 10 are monitor, 11 noise, one duplicate, and one needs validation. The needs-validation item\u2019s identity and blocking issue were not supplied.\n\nThe FinCEN candidate is excluded as additional coverage of `fincen_cannabis_sar_guidance`, covered on December 14. Its headline mentions enforcement forbearance for Schedule III medical marijuana banking, but the supplied RSS evidence does not establish that this represents a new action or amendment since the previously covered guidance replacement. The feed labels the source \u201cFinCEN (newsroom),\u201d while the article attribution identifies Regulatory Oversight; primary-source text was not supplied. [REF 1]\n\n## References\n\n1. FinCEN (newsroom), \"FinCEN Replaces 2014 Marijuana Guidance and Pledges Enforcement Forbearance for Schedule III Medical Marijuana Banking - Regulatory Oversight,\" 2026-12-22. https://news.google.com/rss/articles/CBMi9gFBVV95cUxQOHNtV0c0dmhfcmdsaVV3Sjc0aDU5YmhPNXZBWWJVcExQWkY5aS1iMUFrUVdmZ0NZM2VyUGQtVTYza0hkczZ4RDBQeDlBVy1wWm9ubjBFWlFTYlRGZFA0OW5TbHdRb3ZYSDJDRlU1VGFIUVBPU2JVcHVtUG1GNGhQZGQtclhNc041b0lIaUVVc3p4WUo4bU5fOEJPeEljM0psQXFMS2RZSUtwZEE2UmYxMXFFRm00V1JxVnpkTGtFNDlJNUlWZnNzMFdZRmoxUll4VGYtUmY2Rkw5UjNyUGp5MjcxT2NlTGZhSTh2X1gyQXI2ZVZJRkE?oc=5 \u2014 *The policy shift may affect financial institutions' compliance context, though the item does not identify a direct change to ASA's product requirements..*\n",
+  "classification_counts": {
+    "duplicate": 1,
+    "material": 0,
+    "monitor": 10,
+    "needs_validation": 1,
+    "noise": 11
+  },
+  "content_sha256": "62b9846d1acd011086a2fb2a8a603b71755142bb27618afd798436975d0838b5",
+  "destinations": {
+    "repository": {
+      "commit_sha": null,
+      "status": "pending"
+    },
+    "slack": {
+      "attempt_count": 0,
+      "channel_id": "C0B1TPFSZKJ",
+      "client_msg_id": "94a1a8a2-b3c9-5c6e-ae6b-54caaa94bf6e",
+      "status": "pending",
+      "workspace_id": "T01TY2FGRT9"
+    },
+    "vault": {
+      "status": "pending"
+    }
+  },
+  "interval": {
+    "end": "2026-12-23T06:30:00-08:00",
+    "start": "2026-12-22T06:30:00-08:00"
+  },
+  "material_signal_count": 0,
+  "producer": "industry_news",
+  "signals": [],
+  "source_repository_path": "intel/2026-12-23/brief.md",
+  "status": "pending",
+  "transaction_id": "brief-delivery-1053b21d49df31eed7db221f02e862ba02cfc14e8bed1b0722e5574acf8fd646",
+  "version": 2,
+  "workflow_run_id": "51356558036"
+}
