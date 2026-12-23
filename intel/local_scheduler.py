@@ -76,6 +76,18 @@ def recovery_package_binding(package):
     return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
 
+class GitHubReadError(RuntimeError):
+    """Fixed diagnostics only: never retain command output, bodies or credentials."""
+
+    def __init__(self, category, endpoint_kind, *, returncode=None, stdout='', stderr=''):
+        status = re.search(r'\(HTTP ([1-5][0-9]{2})\)', stderr)
+        self.diagnostic = dict(category=category, endpoint_kind=endpoint_kind,
+                               returncode=returncode, stdout_bytes=len(stdout.encode()),
+                               stderr_bytes=len(stderr.encode()),
+                               http_status=int(status[1]) if status else None)
+        super().__init__('GitHub verification read failed: ' + json.dumps(self.diagnostic, sort_keys=True))
+
+
 class Engine:
     def __init__(self, state_root, gateway, *, clock=lambda: datetime.now(timezone.utc)):
         self.root = Path(state_root)
@@ -171,6 +183,8 @@ class Engine:
 
             def save(stage, error=None):
                 state.update(stage=stage, updated_at=stamp)
+                state['verification_status'] = ('current' if stage == 'complete' else
+                                                'unavailable' if stage == 'verification_unavailable' else 'not_current')
                 state.setdefault("started_at", stamp)
                 if error:
                     state["error"] = error
@@ -183,13 +197,21 @@ class Engine:
 
             try:
                 self._advance(state, day, save)
+            except GitHubReadError as exc:
+                state['github_read_failure'] = exc.diagnostic
+                # A failed follow-up read cannot undo a historical delivery proof,
+                # certify current health, or authorize any form of regeneration.
+                completed_before = state.get('stage_timestamps', {}).get('complete')
+                save('verification_unavailable' if completed_before else 'error', str(exc))
             except Exception as exc:
                 # Gateways use bounded, secret-free exception messages.
                 save("error", str(exc))
-            needs_alert = state["stage"] in {"error", "human_recovery"} or (
+            needs_alert = state["stage"] in {"error", "human_recovery", "verification_unavailable"} or (
                 state["stage"] != "complete" and local.hour >= 7)
             if needs_alert and not state.get("alert_sent_at"):
                 detail = state.get('source_failure_message') or state.get('error', '07:00 PT delivery deadline missed')
+                if state['stage'] == 'verification_unavailable':
+                    detail = 'Follow-up verification unavailable; previously verified delivery is retained, not reverified. ' + detail
                 text = f"Industry News {day}: {state['stage']}; {detail}. Human review; do not rerun paid generation."
                 try:
                     sent = self.gateway.alert(text)
@@ -287,6 +309,10 @@ class Engine:
             state["refresh_operation"] = operation["operation_id"]
             state.pop("refresh_pending_key")
             save("cos_refresh_wait")
+            return
+
+        if state.get('stage_timestamps', {}).get('complete'):
+            save('human_recovery', 'Previously verified package is absent; preserve delivery history; no automatic rerun')
             return
 
         runs = self.gateway.runs()  # Every page must be readable before dispatch.
@@ -468,16 +494,27 @@ class NativeGateway:
         args = [self.GH, "api", endpoint]
         if paginate:
             args += ["--paginate", "--slurp"]
-        result = self._command(args)
+        # Retain only a fixed endpoint class, never the path/query or raw output.
+        kind = ('contents' if '/contents/' in endpoint else 'workflow_runs' if '/actions/workflows/' in endpoint
+                else 'run' if '/actions/runs/' in endpoint else 'repository')
+        try:
+            result = self.run(args, capture_output=True, text=True, timeout=60, check=False)
+        except subprocess.TimeoutExpired:
+            raise GitHubReadError('timeout', kind) from None
+        except OSError:
+            raise GitHubReadError('command_unavailable', kind) from None
         try:
             payload = json.loads(result.stdout)
         except (ValueError, TypeError):
-            raise RuntimeError("GitHub API response is not readable JSON") from None
+            category = 'empty_response' if not result.stdout.strip() else 'unreadable_json'
+            raise GitHubReadError(category, kind, returncode=result.returncode,
+                                  stdout=result.stdout, stderr=result.stderr) from None
         if result.returncode:
             if (absent_ok and isinstance(payload, dict) and str(payload.get("status")) == "404"
                     and payload.get("message") == "Not Found" and "(HTTP 404)" in result.stderr):
                 return None
-            raise RuntimeError("GitHub API read failed; absence not established")
+            raise GitHubReadError('api_rejected', kind, returncode=result.returncode,
+                                  stdout=result.stdout, stderr=result.stderr)
         return payload
 
     def _contents(self, day, filename):
@@ -659,7 +696,7 @@ def main(argv=None, *, gateway=None, clock=lambda: datetime.now(timezone.utc)):
         print(json.dumps({"stage": "error", "error": "scheduler preflight/state unavailable; inspect permissions and daily state without deleting reservations"}))
         return 1
     print(json.dumps(report, sort_keys=True))
-    return 1 if report.get("stage") in {"error", "human_recovery"} else 0
+    return 1 if report.get("stage") in {"error", "human_recovery", "verification_unavailable"} else 0
 
 
 if __name__ == "__main__":

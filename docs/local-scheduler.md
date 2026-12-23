@@ -139,6 +139,55 @@ only after full package/Vault/COS readback, recording `recovery_sent_at` only on
 success. This is durable callback-level deduplication, not an exactly-once
 Telegram guarantee across a crash after delivery but before acknowledgement.
 
+## Historical completion versus current verification
+
+A GitHub read failure now retains bounded, secret-free diagnostics: a fixed failure
+category (`empty_response`, `unreadable_json`, `api_rejected`, `timeout`, or
+`command_unavailable`), endpoint class, CLI exit code, output byte counts and a
+numeric HTTP status only when the CLI explicitly reports one. Raw command output,
+response bodies, stderr text, endpoint paths/queries and credentials are never
+persisted or sent. Exact contents-404 absence checks remain unchanged.
+
+Before any completed delivery proof exists, a failed read remains `error` and
+cannot authorize generation. After a same-date `stage_timestamps.complete` proof,
+a GitHub read failure becomes `verification_unavailable`, retaining the historical
+completion timestamp while explicitly marking `verification_status=unavailable`.
+It is not current delivery verification and returns a nonzero CLI exit. The alert
+says follow-up verification is unavailable, not that paid generation failed.
+Real package/body/receipt validation failures remain errors. If a previously
+verified package disappears, the engine requires human recovery and never treats
+that absence as permission to dispatch again.
+
+The next successful complete package/Vault/COS readback restores `complete` and
+`verification_status=current` through the existing daily notification dedupe.
+Last GitHub failure metadata remains historical; current verification status and
+error timestamps must be read separately. No delivery receipts, reservations,
+worker/provider settings, schedules or paid-generation paths are changed.
+
+### Repair proof, 2026-12-23
+
+- Nine new regression failures observed before implementation; an additional
+  pre-deadline alert regression was observed RED during review and corrected.
+  All eleven new cases pass (including unchanged exact-404 behavior).
+- Scheduler plus automatic-recovery matrix: **56 passed**.
+- Final root unit suite: **518 passed, 3 skipped**. The skips require private
+  captured model checkpoints that were not selected or replayed.
+- Recursive `pytest tests` collection is separately blocked by the cross-repository
+  integration module `action_os_industry_news_intake` not being importable in the
+  candidate environment. This is not a claim of an all-green integration suite;
+  no Action OS or integration-environment changes were made. The same collection
+  failure was reproduced against the unchanged baseline integration test.
+- Tests ran under a checkout-owned Python 3.14 environment; the shared scheduler
+  interpreter and shared dependency installations were not changed. Initial
+  automatic-recovery collection needed declared repository requirements in that
+  owned environment; the complete focused matrix was then rerun successfully.
+- Acceptance covers failed re-verification after completion, current-health
+  labeling, alert dedupe/recovery, no dispatch/refresh replay, legacy completion
+  with a missing package, genuine Vault verification failure, empty/HTML/HTTP
+  error responses, timeout/OSError and canary redaction.
+- Deployment uses the existing repository/Vault bridge as checkout-update owner;
+  activation and the next natural scheduler callback require separate readback.
+
 ## Read-only inspection and tests
 
 ```sh
