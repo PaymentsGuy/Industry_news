@@ -13,8 +13,8 @@
   "content_sha256": "f6b029c14bc76cda65f335698f0bbbc803ac5cdc2646bc734957db9163abc57b",
   "destinations": {
     "repository": {
-      "commit_sha": null,
-      "status": "pending"
+      "commit_sha": "35d9976e81147574996904796588cc2b71f66f0d",
+      "status": "verified"
     },
     "slack": {
       "attempt_count": 0,
@@ -33,9 +33,18 @@
   },
   "material_signal_count": 0,
   "producer": "industry_news",
+  "producer_receipt": {
+    "brief_path": "intel/2026-12-24/brief.md",
+    "content_sha256": "f6b029c14bc76cda65f335698f0bbbc803ac5cdc2646bc734957db9163abc57b",
+    "package_path": "intel/2026-12-24/delivery.json",
+    "receipt_id": "producer-receipt-3644d1d2f723a8de27ba07637188da15064527049438b710a3aab2cbc45e7947",
+    "repository_commit": "35d9976e81147574996904796588cc2b71f66f0d",
+    "transaction_id": "brief-delivery-03ba079af1fc334c126c5550ac8e98445f661166e9669cb296f52c798fa7bcc9",
+    "workflow_run_id": "51605043917"
+  },
   "signals": [],
   "source_repository_path": "intel/2026-12-24/brief.md",
-  "status": "pending",
+  "status": "partial_delivery",
   "transaction_id": "brief-delivery-03ba079af1fc334c126c5550ac8e98445f661166e9669cb296f52c798fa7bcc9",
   "version": 2,
   "workflow_run_id": "51605043917"
