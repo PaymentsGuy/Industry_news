@@ -1,0 +1,42 @@
+{
+  "brief_date": "2026-12-24",
+  "brief_id": "industry-pulse-2026-12-24",
+  "cadence": "weekday_daily",
+  "canonical_body": "# ASA Industry News Pulse \u2014 2026-12-24\n\n**Reporting interval:** 2026-12-23T06:30:00-08:00 to 2026-12-24T06:30:00-08:00\n**Candidates classified:** 23\n**Material signals:** 0\n**Classification counts:** material=0; monitor=9; noise=9; duplicate=1; needs_validation=4\n\n## Top summary\n\nNo evidence-backed material signals in this interval.\n\n## Material signals\n\nNo evidence-backed material signals in this interval.\n\n## Candidate disposition\n\nOf 23 classified candidates, 9 are monitor, 9 are noise, 1 is a duplicate, and 4 remain needs-validation. No material candidates or source-catalog entries were supplied. The existing duplicate remains excluded; no additional material-to-duplicate transitions were made. Candidate-level details for the duplicate and the four needs-validation items were not supplied, so their underlying events and validation blockers cannot be identified here.\n\n## References\n",
+  "classification_counts": {
+    "duplicate": 1,
+    "material": 0,
+    "monitor": 9,
+    "needs_validation": 4,
+    "noise": 9
+  },
+  "content_sha256": "f6b029c14bc76cda65f335698f0bbbc803ac5cdc2646bc734957db9163abc57b",
+  "destinations": {
+    "repository": {
+      "commit_sha": null,
+      "status": "pending"
+    },
+    "slack": {
+      "attempt_count": 0,
+      "channel_id": "C0B1TPFSZKJ",
+      "client_msg_id": "d2ebb3a9-8260-5ba5-b626-97464402cd97",
+      "status": "pending",
+      "workspace_id": "T01TY2FGRT9"
+    },
+    "vault": {
+      "status": "pending"
+    }
+  },
+  "interval": {
+    "end": "2026-12-24T06:30:00-08:00",
+    "start": "2026-12-23T06:30:00-08:00"
+  },
+  "material_signal_count": 0,
+  "producer": "industry_news",
+  "signals": [],
+  "source_repository_path": "intel/2026-12-24/brief.md",
+  "status": "pending",
+  "transaction_id": "brief-delivery-03ba079af1fc334c126c5550ac8e98445f661166e9669cb296f52c798fa7bcc9",
+  "version": 2,
+  "workflow_run_id": "51605043917"
+}
