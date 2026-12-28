@@ -1,0 +1,11 @@
+{
+  "brief_id": "industry-pulse-2026-12-28",
+  "content_sha256": "ba1b940155e4df3058f96eff3c5e09416fd973481b9e3fb6a7543ef2ccabff6a",
+  "destination": "vault",
+  "readback": true,
+  "receipt_id": "vault-receipt-e8a7af148733e90114ea34aaaf9a49aa096f382f0e5b873e8b8e8f9a65030c44",
+  "signature": "58d97f10e34c737cc41918a3149271ad80b6b65bfddc511556feb043eefb3bb5",
+  "transaction_id": "brief-delivery-e47e783945d9b01e4ef407c34c7ba2e4739f21c924bbedf9a69dd2ea1a1f3fca",
+  "vault_file_sha256": "ac42048ffcb09f38702f8bde1e0e7860f873d4489aae087902ca8b779c82190d",
+  "vault_path": "Atlas/competitive-intel/intelligence-briefs/2026-12-28 - ASA Intelligence Brief.md"
+}
