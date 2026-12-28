@@ -1,0 +1,10 @@
+{"source": "Copilot Money (blog)", "url": "https://news.google.com/rss/search?q=%22Copilot+Money%22&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Fiserv (blog)", "url": "https://news.google.com/rss/search?q=Fiserv+core+banking&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Apiture (blog)", "url": "https://news.google.com/rss/search?q=%22Apiture%22+digital+banking&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Lumin Digital (blog)", "url": "https://news.google.com/rss/search?q=%22Lumin+Digital%22&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "FDIC (newsroom)", "url": "https://news.google.com/rss/search?q=%22FDIC%22+bank+fintech+partnership&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "FinCEN (newsroom)", "url": "https://news.google.com/rss/search?q=%22FinCEN%22+AML+OR+BSA&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "FDX (Financial Data Exchange) (blog)", "url": "https://news.google.com/rss/search?q=%22Financial+Data+Exchange%22+OR+%22FDX%22+open+banking&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Section 1033 regulatory rewrite (blog)", "url": "https://news.google.com/rss/search?q=%22Section+1033%22+CFPB+open+banking&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "On-device inference / privacy-preserving compute (blog)", "url": "https://news.google.com/rss/search?q=%22on-device+AI%22+OR+%22privacy-preserving%22+financial&hl=en-US&gl=US&ceid=US:en", "error": "parse failure: <unknown>:2:252: not well-formed (invalid token)"}
+{"source": "Bank Automation News", "url": "https://bankautomationnews.com/feed/", "error": "parse failure: <unknown>:15:4: mismatched tag"}
