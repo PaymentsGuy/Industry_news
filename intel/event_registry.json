@@ -2,6 +2,29 @@
   "schema_version": 1,
   "topics": [
     {
+      "topic_key": "uk_fca_cyber_incident_reports",
+      "first_covered": "2026-12-31",
+      "last_covered": "2026-12-31",
+      "entities": [
+        "Financial Conduct Authority",
+        "Financial Times",
+        "Finextra"
+      ],
+      "roadmap_areas": [],
+      "events": [
+        {
+          "covered_on": "2026-12-31",
+          "summary": "Finextra reported Financial Times research counting 241 material cyber incident reports to the UK FCA during January–November 2026, without comparative data or evidence of ASA-specific exposure.",
+          "source_urls": [
+            "https://www.finextra.com/newsarticle/48925/uk-cyberattacks-hit-record-high-in-2026--ft?utm_medium=rssfinextra&utm_source=finextrafeed"
+          ],
+          "source_dates": [
+            "2026-12-31"
+          ]
+        }
+      ]
+    },
+    {
       "topic_key": "fincen_whistleblower_awards",
       "first_covered": "2026-12-22",
       "last_covered": "2026-12-22",

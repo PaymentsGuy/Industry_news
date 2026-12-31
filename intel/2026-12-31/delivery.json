@@ -1,0 +1,51 @@
+{
+  "brief_date": "2026-12-31",
+  "brief_id": "industry-pulse-2026-12-31",
+  "cadence": "weekday_daily",
+  "canonical_body": "# ASA Industry News Pulse \u2014 2026-12-31\n\n**Reporting interval:** 2026-12-30T06:30:00-08:00 to 2026-12-31T06:30:00-08:00\n**Candidates classified:** 16\n**Material signals:** 1\n**Classification counts:** material=1; monitor=8; noise=5; duplicate=0; needs_validation=2\n\n## Top summary\n\nOne material signal: Finextra reports that Financial Times research counted 241 material cyber incident reports to the UK Financial Conduct Authority during January\u2013November 2026. This is platform-risk monitoring context, not evidence of an ASA-specific threat or a basis for a roadmap change. [REF 1]\n\n## Material signals\n\n### UK FCA received 241 material cyber incident reports\n\nFinancial Times research, reported by Finextra, counted 241 material cyber incident reports to the UK FCA in the first eleven months of 2026. The supplied evidence provides no prior-period comparison, incident breakdown, or ASA-specific exposure; it supports tracking reported incident volume, but not independently establishing the headline\u2019s \u201crecord high\u201d claim or identifying a new threat to ASA. [REF 1]\n\n## Candidate disposition\n\nRetained the single material candidate as a distinct event; no matching historical event or duplicate coverage was identified in the supplied ledgers. The remaining classifications are unchanged: eight monitor, five noise, and two needs-validation candidates. Details of the two needs-validation items were not supplied, so their unresolved validation state cannot be characterized further. No downstream action is proposed.\n\n## References\n\n1. Finextra, \"UK cyberattacks hit record high in 2026 \u2013 FT,\" 2026-12-31. https://www.finextra.com/newsarticle/48925/uk-cyberattacks-hit-record-high-in-2026--ft?utm_medium=rssfinextra&utm_source=finextrafeed \u2014 *The reported incident volume is a concrete security-trend datapoint relevant to platform risk monitoring, though it does not identify an ASA-specific threat..*\n",
+  "classification_counts": {
+    "duplicate": 0,
+    "material": 1,
+    "monitor": 8,
+    "needs_validation": 2,
+    "noise": 5
+  },
+  "content_sha256": "8b3b8681256a1759317db352bb7680ffda62d6bb1727305fa262bef42479f150",
+  "destinations": {
+    "repository": {
+      "commit_sha": null,
+      "status": "pending"
+    },
+    "slack": {
+      "attempt_count": 0,
+      "channel_id": "C0B1TPFSZKJ",
+      "client_msg_id": "9f46725e-b03f-5135-ace6-20d07571f677",
+      "status": "pending",
+      "workspace_id": "T01TY2FGRT9"
+    },
+    "vault": {
+      "status": "pending"
+    }
+  },
+  "interval": {
+    "end": "2026-12-31T06:30:00-08:00",
+    "start": "2026-12-30T06:30:00-08:00"
+  },
+  "material_signal_count": 1,
+  "producer": "industry_news",
+  "signals": [
+    {
+      "classification": "material",
+      "evidence_links": [
+        "https://www.finextra.com/newsarticle/48925/uk-cyberattacks-hit-record-high-in-2026--ft?utm_medium=rssfinextra&utm_source=finextrafeed"
+      ],
+      "signal_id": "signal-51054aac07b5f101340418fd",
+      "title": "UK FCA received 241 material cyber incident reports"
+    }
+  ],
+  "source_repository_path": "intel/2026-12-31/brief.md",
+  "status": "pending",
+  "transaction_id": "brief-delivery-b3129cf86fbfa6ae04d15444c81aa108e790d62852ec9b9695723476bdcb2dfd",
+  "version": 2,
+  "workflow_run_id": "52982070947"
+}
