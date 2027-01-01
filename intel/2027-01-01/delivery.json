@@ -1,0 +1,42 @@
+{
+  "brief_date": "2027-01-01",
+  "brief_id": "industry-pulse-2027-01-01",
+  "cadence": "weekday_daily",
+  "canonical_body": "# ASA Industry News Pulse \u2014 2027-01-01\n\n**Reporting interval:** 2026-12-31T06:30:00-08:00 to 2027-01-01T06:30:00-08:00\n**Candidates classified:** 14\n**Material signals:** 0\n**Classification counts:** material=0; monitor=6; noise=8; duplicate=0; needs_validation=0\n\n## Top summary\n\nNo evidence-backed material signals in this interval.\n\n## Material signals\n\nNo evidence-backed material signals in this interval.\n\n## Candidate disposition\n\nAll 14 candidates are accounted for: 6 monitor and 8 noise; none are material, duplicate, or needs-validation. No duplicate exclusions or blocked states are identified in the supplied classifications. No material candidates or source-catalog entries were supplied.\n\n## References\n",
+  "classification_counts": {
+    "duplicate": 0,
+    "material": 0,
+    "monitor": 6,
+    "needs_validation": 0,
+    "noise": 8
+  },
+  "content_sha256": "536c8932265f298e929cbb3c7083c257538a1d49eb4912006d24d2e8a80033ab",
+  "destinations": {
+    "repository": {
+      "commit_sha": null,
+      "status": "pending"
+    },
+    "slack": {
+      "attempt_count": 0,
+      "channel_id": "C0B1TPFSZKJ",
+      "client_msg_id": "e4817d50-4836-55ea-a4eb-2e4ad98a3d27",
+      "status": "pending",
+      "workspace_id": "T01TY2FGRT9"
+    },
+    "vault": {
+      "status": "pending"
+    }
+  },
+  "interval": {
+    "end": "2027-01-01T06:30:00-08:00",
+    "start": "2026-12-31T06:30:00-08:00"
+  },
+  "material_signal_count": 0,
+  "producer": "industry_news",
+  "signals": [],
+  "source_repository_path": "intel/2027-01-01/brief.md",
+  "status": "pending",
+  "transaction_id": "brief-delivery-c5d3b5a154440a1e2a9f282ae3519612998eb7a68d0cb3620e55094447ad42d1",
+  "version": 2,
+  "workflow_run_id": "53152055258"
+}
